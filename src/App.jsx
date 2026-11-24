@@ -27,6 +27,10 @@ import {
 } from './components/BrandIcons.jsx';
 import { socialLinks } from './config/socialLinks.js';
 import { responsivePhoto } from './utils/responsivePhoto.js';
+import {
+  createContactDraftUrl,
+  validateContactForm,
+} from './utils/contactForm.js';
 
 const publishedVlogs = vlogs.filter(({ videoUrl }) => {
   try {
@@ -45,12 +49,17 @@ const portfolioWorkCount = projects.filter(
   (project) => !project.isSample,
 ).length;
 
-function App() {
+function openDraftInEmailApp(url) {
+  window.location.href = url;
+}
+
+function App({ openEmailDraft = openDraftInEmailApp } = {}) {
   const reduceMotion = useReducedMotion();
   const { t, language } = useLanguage();
   const [filter, setFilter] = useState('All');
   const [selected, setSelected] = useState(null);
   const [draftRequested, setDraftRequested] = useState(false);
+  const [contactErrors, setContactErrors] = useState({});
   const [tickerPaused, setTickerPaused] = useState(false);
   const modalRef = useRef(null);
   const modalCloseRef = useRef(null);
@@ -140,10 +149,40 @@ function App() {
   };
   const handleSubmit = (e) => {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const body = `${t('Name:')} ${data.get('name')}\n${t('Email:')} ${data.get('email')}\n${t('Phone:')} ${data.get('phone') || t('Not provided')}\n${t('Service:')} ${t(data.get('service'))}\n\n${data.get('details')}`;
-    window.location.href = `mailto:${creator.email}?subject=${encodeURIComponent(t('Portfolio enquiry'))}&body=${encodeURIComponent(body)}`;
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const { errors, values } = validateContactForm(
+      Object.fromEntries(data.entries()),
+      t,
+    );
+    setContactErrors(errors);
+    setDraftRequested(false);
+
+    const firstInvalidField = Object.keys(errors)[0];
+    if (firstInvalidField) {
+      form.elements.namedItem(firstInvalidField)?.focus();
+      return;
+    }
+
+    openEmailDraft(
+      createContactDraftUrl({
+        recipient: creator.email,
+        values,
+        t,
+      }),
+    );
     setDraftRequested(true);
+  };
+  const handleContactChange = (e) => {
+    const { name } = e.target;
+    if (!name) return;
+    setContactErrors((current) => {
+      if (!current[name]) return current;
+      const next = { ...current };
+      delete next[name];
+      return next;
+    });
+    setDraftRequested(false);
   };
   return (
     <Localized>
@@ -758,35 +797,89 @@ function App() {
               </div>
             </Reveal>
             <Reveal delay={0.12}>
-              <form className="contact-form" onSubmit={handleSubmit}>
+              <form
+                className="contact-form"
+                onSubmit={handleSubmit}
+                onChange={handleContactChange}
+                noValidate
+              >
                 <div className="form-top">
                   <span className="eyebrow">Send a note</span>
-                  <span>01 — 05</span>
+                  <span>01 — 06</span>
                 </div>
-                <label>
-                  Your name
+                <label htmlFor="contact-name">Your name</label>
+                <div className="contact-field">
                   <input
+                    id="contact-name"
                     name="name"
                     placeholder="What should I call you?"
+                    autoComplete="name"
+                    aria-invalid={Boolean(contactErrors.name)}
+                    aria-describedby={
+                      contactErrors.name ? 'contact-name-error' : undefined
+                    }
                     required
                   />
-                </label>
-                <label>
-                  Email address
+                  {contactErrors.name && (
+                    <span
+                      className="contact-field-error"
+                      id="contact-name-error"
+                      role="alert"
+                    >
+                      {contactErrors.name}
+                    </span>
+                  )}
+                </div>
+                <label htmlFor="contact-email">Email address</label>
+                <div className="contact-field">
                   <input
+                    id="contact-email"
                     type="email"
                     name="email"
                     placeholder="you@example.com"
+                    autoComplete="email"
+                    aria-invalid={Boolean(contactErrors.email)}
+                    aria-describedby={
+                      contactErrors.email ? 'contact-email-error' : undefined
+                    }
                     required
                   />
-                </label>
-                <label>
-                  Phone number
-                  <input type="tel" name="phone" placeholder="+251 …" />
-                </label>
-                <label>
+                  {contactErrors.email && (
+                    <span
+                      className="contact-field-error"
+                      id="contact-email-error"
+                      role="alert"
+                    >
+                      {contactErrors.email}
+                    </span>
+                  )}
+                </div>
+                <label htmlFor="contact-phone">Phone number</label>
+                <div className="contact-field">
+                  <input
+                    id="contact-phone"
+                    type="tel"
+                    name="phone"
+                    placeholder="+251 …"
+                    autoComplete="tel"
+                  />
+                </div>
+                <label htmlFor="contact-service">
                   What are you dreaming up?
-                  <select name="service" defaultValue="" required>
+                </label>
+                <div className="contact-field">
+                  <select
+                    id="contact-service"
+                    name="service"
+                    defaultValue=""
+                    aria-invalid={Boolean(contactErrors.service)}
+                    aria-describedby={
+                      contactErrors.service
+                        ? 'contact-service-error'
+                        : undefined
+                    }
+                    required
+                  >
                     <option value="" disabled>
                       Choose a service
                     </option>
@@ -796,29 +889,70 @@ function App() {
                     <option>Event coverage</option>
                     <option>Something else</option>
                   </select>
-                </label>
-                <label>
-                  A few more details
+                  {contactErrors.service && (
+                    <span
+                      className="contact-field-error"
+                      id="contact-service-error"
+                      role="alert"
+                    >
+                      {contactErrors.service}
+                    </span>
+                  )}
+                </div>
+                <label htmlFor="contact-subject">Subject</label>
+                <div className="contact-field">
+                  <input
+                    id="contact-subject"
+                    name="subject"
+                    placeholder="A short title for your enquiry"
+                    aria-invalid={Boolean(contactErrors.subject)}
+                    aria-describedby={
+                      contactErrors.subject
+                        ? 'contact-subject-error'
+                        : undefined
+                    }
+                    required
+                  />
+                  {contactErrors.subject && (
+                    <span
+                      className="contact-field-error"
+                      id="contact-subject-error"
+                      role="alert"
+                    >
+                      {contactErrors.subject}
+                    </span>
+                  )}
+                </div>
+                <label htmlFor="contact-details">A few more details</label>
+                <div className="contact-field">
                   <textarea
+                    id="contact-details"
                     name="details"
                     placeholder="The date, the feeling, the big idea…"
                     rows="3"
+                    aria-invalid={Boolean(contactErrors.details)}
+                    aria-describedby={
+                      contactErrors.details
+                        ? 'contact-details-error'
+                        : undefined
+                    }
                     required
                   />
-                </label>
+                  {contactErrors.details && (
+                    <span
+                      className="contact-field-error"
+                      id="contact-details-error"
+                      role="alert"
+                    >
+                      {contactErrors.details}
+                    </span>
+                  )}
+                </div>
                 <button
                   type="submit"
                   className="button button-gold form-submit"
                 >
-                  {draftRequested ? (
-                    <>
-                      {t('Opening email app…')} <ArrowRight size={16} />
-                    </>
-                  ) : (
-                    <>
-                      {t('Open email draft')} <ArrowRight size={16} />
-                    </>
-                  )}
+                  {t('Open email draft')} <ArrowRight size={16} />
                 </button>
                 {draftRequested && (
                   <p className="form-note" role="status">

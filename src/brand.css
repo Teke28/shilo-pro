@@ -2294,6 +2294,7 @@ main:focus {
   font-size: clamp(1.55rem, 3vw, 2.3rem);
 }
 .contact {
+  min-width: 0;
   grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
   gap: clamp(34px, 7vw, 100px);
   background:
@@ -2303,6 +2304,12 @@ main:focus {
       transparent 38%
     ),
     #181816;
+}
+.contact > *,
+.contact-heading,
+.contact-form {
+  min-width: 0;
+  max-width: 100%;
 }
 .contact-heading h2 {
   font-size: clamp(2.4rem, 5vw, 4rem);
@@ -2331,17 +2338,34 @@ main:focus {
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.16);
 }
 .contact-form label {
+  min-width: 0;
   font-size: var(--type-nav);
   line-height: 1.5;
+  margin-bottom: 4px;
+}
+.contact-field {
+  min-width: 0;
+  margin-bottom: 12px;
 }
 .contact-form input,
 .contact-form textarea,
 .contact-form select {
+  min-width: 0;
   min-height: 42px;
   font-size: var(--type-body);
 }
 .contact-form textarea {
   min-height: 88px;
+}
+.contact-field-error {
+  display: block;
+  margin-top: 5px;
+  color: #f1b7a9;
+  font-size: var(--type-small);
+  line-height: 1.5;
+}
+.contact-form [aria-invalid='true'] {
+  border-color: #d98d7c;
 }
 .contact-form input:focus-visible,
 .contact-form textarea:focus-visible,
@@ -2392,6 +2416,10 @@ main:focus {
   }
   .process-step {
     grid-template-columns: 38px minmax(150px, 0.8fr) minmax(0, 1.2fr) 20px;
+  }
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
   }
 }
 @media (max-width: 650px) {

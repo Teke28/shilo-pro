@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import App from './App.jsx';
@@ -10,16 +10,217 @@ import { creator } from './data/config.js';
 import { projects } from './data/content.js';
 import { vlogs } from './data/vlogs.js';
 import { responsivePhoto } from './utils/responsivePhoto.js';
+import {
+  createContactDraftUrl,
+  validateContactForm,
+} from './utils/contactForm.js';
 
-function renderApp() {
+function renderApp(appProps = {}) {
   return render(
     <LanguageProvider>
-      <App />
+      <App {...appProps} />
     </LanguageProvider>,
   );
 }
 
 describe('SHILO Production homepage', () => {
+  it('renders actionable contact information and validates empty and malformed form values', async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    expect(
+      within(document.querySelector('.contact'))
+        .getByRole('link', {
+          name: creator.email,
+        })
+        .getAttribute('href'),
+    ).toBe(`mailto:${creator.email}`);
+    expect(
+      screen
+        .getByRole('link', {
+          name: 'Call SHILO Production',
+        })
+        .getAttribute('href'),
+    ).toBe(`tel:${creator.phone}`);
+    expect(
+      screen.getByText(creator.location, { selector: '.contact-location' }),
+    ).toBeTruthy();
+
+    const form = document.querySelector('.contact-form');
+    await user.click(
+      within(form).getByRole('button', { name: 'Open email draft' }),
+    );
+
+    expect(await screen.findByText('Please enter your name.')).toBeTruthy();
+    expect(
+      screen.getByLabelText('Your name').getAttribute('aria-invalid'),
+    ).toBe('true');
+    expect(document.activeElement).toBe(screen.getByLabelText('Your name'));
+    await user.tab();
+    expect(document.activeElement).toBe(screen.getByLabelText('Email address'));
+
+    await user.type(screen.getByLabelText('Your name'), 'Aster Bekele');
+    await user.type(screen.getByLabelText('Email address'), 'not-an-email');
+    await user.selectOptions(
+      screen.getByLabelText('What are you dreaming up?'),
+      'Photography',
+    );
+    await user.type(
+      screen.getByLabelText('A few more details'),
+      'Portrait session',
+    );
+    await user.click(
+      within(form).getByRole('button', { name: 'Open email draft' }),
+    );
+
+    expect(
+      await screen.findByText('Please enter a valid email address.'),
+    ).toBeTruthy();
+  });
+
+  it('trims contact values and safely encodes the email draft content', () => {
+    const identity = (value) => value;
+    const { errors, values } = validateContactForm(
+      {
+        name: '  Aster Bekele  ',
+        email: '  aster@example.com  ',
+        phone: '  +251 900 000 000  ',
+        service: 'Photography',
+        subject: ' Evening portrait ',
+        details: '  Portraits & prints — a “special” day  ',
+      },
+      identity,
+    );
+
+    expect(errors).toEqual({});
+    expect(values).toEqual({
+      name: 'Aster Bekele',
+      email: 'aster@example.com',
+      phone: '+251 900 000 000',
+      service: 'Photography',
+      subject: 'Evening portrait',
+      details: 'Portraits & prints — a “special” day',
+    });
+    const invalid = validateContactForm(
+      {
+        name: '   ',
+        email: 'aster@example.com',
+        service: 'Photography',
+        subject: 'Portrait session',
+        details: '   ',
+      },
+      identity,
+    );
+    expect(invalid.errors).toEqual({
+      name: 'Please enter your name.',
+      details: 'Please add a few details.',
+    });
+    const missingSubject = validateContactForm(
+      {
+        name: 'Aster Bekele',
+        email: 'aster@example.com',
+        service: 'Photography',
+        subject: '   ',
+        details: 'Portrait session',
+      },
+      identity,
+    );
+    expect(missingSubject.errors.subject).toBe('Please enter a subject.');
+    const draft = createContactDraftUrl({
+      recipient: creator.email,
+      values,
+      t: identity,
+    });
+    expect(draft).toContain(`mailto:${creator.email}?subject=`);
+    expect(new URL(draft).searchParams.get('subject')).toBe('Evening portrait');
+    expect(decodeURIComponent(draft)).toContain(
+      'Portraits & prints — a “special” day',
+    );
+    expect(decodeURIComponent(draft)).toContain('Aster Bekele');
+    expect(decodeURIComponent(draft)).toContain('aster@example.com');
+    const longDetails = 'A detailed project brief & schedule.\n'.repeat(80);
+    const longValues = validateContactForm(
+      {
+        ...values,
+        details: longDetails,
+      },
+      identity,
+    ).values;
+    const longDraft = createContactDraftUrl({
+      recipient: creator.email,
+      values: longValues,
+      t: identity,
+    });
+    expect(decodeURIComponent(longDraft)).toContain(longDetails.trim());
+  });
+
+  it('opens an email draft after a valid contact form interaction', async () => {
+    const user = userEvent.setup();
+    const openEmailDraft = vi.fn();
+    renderApp({ openEmailDraft });
+    await user.type(screen.getByLabelText('Your name'), 'Aster Bekele');
+    await user.type(
+      screen.getByLabelText('Email address'),
+      'aster@example.com',
+    );
+    await user.selectOptions(
+      screen.getByLabelText('What are you dreaming up?'),
+      'Photography',
+    );
+    await user.type(screen.getByLabelText('Subject'), 'Portrait enquiry');
+    await user.type(
+      screen.getByLabelText('A few more details'),
+      'Portrait session on Saturday',
+    );
+    await user.click(screen.getByRole('button', { name: 'Open email draft' }));
+
+    expect(await screen.findByRole('status')).toBeTruthy();
+    expect(screen.getByRole('status').textContent).toContain(creator.email);
+    expect(openEmailDraft).toHaveBeenCalledTimes(1);
+    const firstDraftUrl = new URL(openEmailDraft.mock.calls[0][0]);
+    expect(firstDraftUrl.protocol).toBe('mailto:');
+    expect(firstDraftUrl.pathname).toBe(creator.email);
+    expect(firstDraftUrl.searchParams.get('subject')).toBe('Portrait enquiry');
+    expect(firstDraftUrl.searchParams.get('body')).toContain('Aster Bekele');
+    expect(firstDraftUrl.searchParams.get('body')).toContain(
+      'aster@example.com',
+    );
+    expect(firstDraftUrl.searchParams.get('body')).toContain(
+      'Portrait session on Saturday',
+    );
+    expect(
+      screen.getByRole('button', { name: 'Open email draft' }),
+    ).toBeTruthy();
+
+    const subject = screen.getByLabelText('Subject');
+    await user.clear(subject);
+    await user.type(subject, 'Updated portrait enquiry');
+    await user.click(screen.getByRole('button', { name: 'Open email draft' }));
+    expect(await screen.findByRole('status')).toBeTruthy();
+    expect(openEmailDraft).toHaveBeenCalledTimes(2);
+    expect(
+      new URL(openEmailDraft.mock.calls[1][0]).searchParams.get('subject'),
+    ).toBe('Updated portrait enquiry');
+  });
+
+  it('localizes contact validation messages in Amharic', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Switch to Amharic',
+      }),
+    );
+    const form = document.querySelector('.contact-form');
+    await user.click(
+      within(form).getByRole('button', {
+        name: 'የኢሜይል ረቂቅ ይክፈቱ',
+      }),
+    );
+
+    expect(await screen.findByText('እባክዎ ስምዎን ያስገቡ።')).toBeTruthy();
+  });
+
   it('opens mobile navigation and closes it after choosing a section', async () => {
     const user = userEvent.setup();
     renderApp();
@@ -166,6 +367,7 @@ describe('SHILO Production homepage', () => {
     expect(screen.getByLabelText('ስልክ ቁጥር')).toBeTruthy();
     expect(screen.getByLabelText('ምን ዓይነት ፕሮጀክት አስበዋል?')).toBeTruthy();
     expect(screen.getByLabelText('ተጨማሪ ዝርዝሮች')).toBeTruthy();
+    expect(screen.getByLabelText('ርዕስ')).toBeTruthy();
   });
 
   it('provides semantic page landmarks and alternative text for content images', () => {
