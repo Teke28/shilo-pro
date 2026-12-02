@@ -9,6 +9,7 @@ import { socialLinks } from './config/socialLinks.js';
 import { creator } from './data/config.js';
 import { projects } from './data/content.js';
 import { vlogs } from './data/vlogs.js';
+import { translations } from './i18n/translations.js';
 import { responsivePhoto } from './utils/responsivePhoto.js';
 import {
   createContactDraftUrl,
@@ -205,7 +206,8 @@ describe('SHILO Production homepage', () => {
 
   it('localizes contact validation messages in Amharic', async () => {
     const user = userEvent.setup();
-    renderApp();
+    const openEmailDraft = vi.fn();
+    renderApp({ openEmailDraft });
     await user.click(
       screen.getByRole('button', {
         name: 'Switch to Amharic',
@@ -219,6 +221,40 @@ describe('SHILO Production homepage', () => {
     );
 
     expect(await screen.findByText('እባክዎ ስምዎን ያስገቡ።')).toBeTruthy();
+    expect(screen.getByText('እባክዎ የኢሜይል አድራሻዎን ያስገቡ።')).toBeTruthy();
+    expect(screen.getByText('እባክዎ አንድ አገልግሎት ይምረጡ።')).toBeTruthy();
+    expect(screen.getByText('እባክዎ ርዕስ ያስገቡ።')).toBeTruthy();
+    expect(screen.getByText('እባክዎ ጥቂት ዝርዝሮች ያክሉ።')).toBeTruthy();
+
+    await user.type(screen.getByLabelText('ስምዎ'), 'Aster Bekele');
+    await user.type(screen.getByLabelText('የኢሜይል አድራሻ'), 'not-an-email');
+    await user.selectOptions(
+      screen.getByLabelText('ምን ዓይነት ፕሮጀክት አስበዋል?'),
+      'ፎቶግራፊ',
+    );
+    await user.type(screen.getByLabelText('ርዕስ'), 'Portrait enquiry');
+    await user.type(screen.getByLabelText('ተጨማሪ ዝርዝሮች'), 'Portrait session');
+    await user.click(
+      within(form).getByRole('button', {
+        name: 'የኢሜይል ረቂቅ ይክፈቱ',
+      }),
+    );
+    expect(await screen.findByText('እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ።')).toBeTruthy();
+
+    const email = screen.getByLabelText('የኢሜይል አድራሻ');
+    await user.clear(email);
+    await user.type(email, 'aster@example.com');
+    await user.click(
+      within(form).getByRole('button', {
+        name: 'የኢሜይል ረቂቅ ይክፈቱ',
+      }),
+    );
+    const status = await screen.findByRole('status');
+    expect(status.textContent).toContain(
+      'የኢሜይል መተግበሪያዎ ለዚህ አድራሻ የተዘጋጀ ረቂቅ መክፈት አለበት፦',
+    );
+    expect(status.textContent).toContain(creator.email);
+    expect(openEmailDraft).toHaveBeenCalledTimes(1);
   });
 
   it('opens mobile navigation and closes it after choosing a section', async () => {
@@ -333,7 +369,32 @@ describe('SHILO Production homepage', () => {
 
     expect(
       await screen.findByRole('heading', {
-        name: 'ስለ ስቱዲዮው በጥቂቱ',
+        name: 'ስለ ስቱዲዮው ጥቂት ቃል',
+      }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('heading', {
+        name: 'ለመተረክ ያሰቡት ታሪክ አለ?',
+      }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('heading', {
+        name: 'ከSHILO Production ጋር ይገናኙ',
+      }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('button', {
+        name: 'እንቅስቃሴውን ለአፍታ ያቁሙ',
+      }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('button', {
+        name: 'ወደ እንግሊዝኛ ይቀይሩ',
+      }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('img', {
+        name: 'የSHILO Production ፈጣሪ የቁም ፎቶ',
       }),
     ).toBeTruthy();
     const amharicVlogTitle =
@@ -368,6 +429,70 @@ describe('SHILO Production homepage', () => {
     expect(screen.getByLabelText('ምን ዓይነት ፕሮጀክት አስበዋል?')).toBeTruthy();
     expect(screen.getByLabelText('ተጨማሪ ዝርዝሮች')).toBeTruthy();
     expect(screen.getByLabelText('ርዕስ')).toBeTruthy();
+    expect(
+      screen.getByRole('heading', {
+        name: 'ከSHILO Production ጋር ይገናኙ',
+      }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole('button', {
+        name: 'ምናሌውን ይክፈቱ',
+      }),
+    ).toBeTruthy();
+
+    projects.forEach((project, index) => {
+      expect(translations.am[project.title]).toBeTruthy();
+      expect(
+        document.querySelectorAll('.project-title')[index].textContent,
+      ).toBe(translations.am[project.title]);
+    });
+  });
+
+  it('localizes portfolio filters, lightbox controls, and navigation states', async () => {
+    const user = userEvent.setup();
+    renderApp();
+    await user.click(
+      screen.getByRole('button', {
+        name: 'Switch to Amharic',
+      }),
+    );
+
+    const menu = screen.getByRole('button', {
+      name: 'ምናሌውን ይክፈቱ',
+    });
+    await user.click(menu);
+    expect(menu.getAttribute('aria-expanded')).toBe('true');
+    expect(
+      screen.getByRole('button', {
+        name: 'ምናሌውን ይዝጉ',
+      }),
+    ).toBeTruthy();
+    await user.click(
+      screen.getByRole('button', {
+        name: 'ምናሌውን ይዝጉ',
+      }),
+    );
+
+    await user.click(
+      screen.getByRole('button', {
+        name: /^ዝግጅቶች/,
+      }),
+    );
+    const project = screen.getByRole('button', {
+      name: /የማይረሳ ቀን/,
+    });
+    await user.click(project);
+    const dialog = screen.getByRole('dialog');
+    expect(
+      within(dialog).getByRole('button', {
+        name: 'የምስል ቅድመ እይታን ይዝጉ',
+      }),
+    ).toBeTruthy();
+    expect(
+      within(dialog).getByRole('button', {
+        name: 'ወደ ቀጣዩ ምስል ይሂዱ',
+      }),
+    ).toBeTruthy();
   });
 
   it('provides semantic page landmarks and alternative text for content images', () => {

@@ -5,7 +5,7 @@ import { Localized, useLanguage } from '../i18n/LanguageContext.jsx';
 import { Reveal, SectionIntro } from './Reveal.jsx';
 
 export default function SocialFollow() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <Localized>
@@ -14,9 +14,13 @@ export default function SocialFollow() {
           <SectionIntro
             kicker="Stay connected"
             title={
-              <>
-                CONNECT WITH <em>SHILO Production</em>
-              </>
+              language === 'am' ? (
+                t('Connect with SHILO Production')
+              ) : (
+                <>
+                  CONNECT WITH <em>SHILO Production</em>
+                </>
+              )
             }
             side="SOCIAL"
           >

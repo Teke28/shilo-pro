@@ -743,9 +743,17 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
               <div className="contact-heading">
                 <span className="eyebrow">The beginning of something</span>
                 <h2>
-                  Have a story
-                  <br />
-                  in <em>mind?</em>
+                  {language === 'am' ? (
+                    <>
+                      {t('Have a story')} <em>{t('mind?')}</em>
+                    </>
+                  ) : (
+                    <>
+                      Have a story
+                      <br />
+                      in <em>mind?</em>
+                    </>
+                  )}
                 </h2>
                 <p>
                   Tell me a little about it. Big plans, half-formed ideas and
