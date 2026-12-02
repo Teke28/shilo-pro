@@ -479,22 +479,30 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                     duration: reduceMotion ? 0 : 0.35,
                   }}
                 >
-                  <img
-                    src={p.image}
-                    {...responsivePhoto(
-                      p.image,
-                      p.width,
-                      '(max-width: 650px) 46vw, (max-width: 900px) 29vw, (max-width: 1100px) 30vw, (max-width: 1500px) 22vw, 18vw',
-                    )}
-                    alt={`${t(p.title)} — ${t(p.isSample ? 'Sample — replace with SHILO work' : p.note)}`}
-                    loading="lazy"
-                    decoding="async"
-                    width={p.width}
-                    height={p.height}
-                  />
-                  <span className="project-overlay">
+                  <span className="project-image">
+                    <img
+                      src={p.image}
+                      {...responsivePhoto(
+                        p.image,
+                        p.width,
+                        '(max-width: 650px) 46vw, (max-width: 900px) 29vw, (max-width: 1100px) 30vw, (max-width: 1500px) 22vw, 18vw',
+                      )}
+                      alt={`${t(p.title)} — ${t(p.isSample ? 'Sample — replace with SHILO work' : p.note)}`}
+                      loading="lazy"
+                      decoding="async"
+                      width={p.width}
+                      height={p.height}
+                    />
+                  </span>
+                  <span className="project-caption">
                     <span className="project-meta">
-                      <span>
+                      <span
+                        className={
+                          p.isSample
+                            ? 'project-meta-label project-meta-label--sample'
+                            : 'project-meta-label'
+                        }
+                      >
                         {p.isSample
                           ? t('Sample — replace with SHILO work')
                           : t(p.note)}

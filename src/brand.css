@@ -599,10 +599,6 @@ button:focus-visible {
   .service-card {
     padding: 18px 12px 44px;
   }
-  .project-overlay {
-    left: 10px;
-    right: 10px;
-  }
   .project-title {
     font-size: var(--type-body);
     overflow-wrap: anywhere;
@@ -730,8 +726,6 @@ html[lang='am'] .body-copy,
 html[lang='am'] .lead,
 html[lang='am'] .section-intro > p,
 html[lang='am'] .service-card p,
-html[lang='am'] .project-meta,
-html[lang='am'] .project-type,
 html[lang='am'] .tiktok-profile-copy > p,
 html[lang='am'] .social-card p,
 html[lang='am'] .process-step p,
@@ -739,6 +733,15 @@ html[lang='am'] .contact-heading > p,
 html[lang='am'] .form-note {
   line-height: 1.85;
   overflow-wrap: anywhere;
+}
+html[lang='am'] .project-meta,
+html[lang='am'] .project-meta-label--sample,
+html[lang='am'] .project-type {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+html[lang='am'] .project-title {
+  line-height: 1.3;
 }
 html[lang='am'] .contact-form label {
   line-height: 1.7;
@@ -2126,21 +2129,6 @@ main:focus {
   background: #1a1916;
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
 }
-.project-card:after {
-  z-index: 0;
-  inset: 24% 0 0;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(8, 8, 7, 0.12) 28%,
-    rgba(8, 8, 7, 0.86) 100%
-  );
-  opacity: 0.88;
-  transition: opacity 0.3s ease;
-}
-.project-card:hover:after {
-  opacity: 1;
-}
 .project-card:focus-visible {
   outline: 2px solid #e4c28c;
   outline-offset: 4px;
@@ -2150,27 +2138,45 @@ main:focus {
     transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
     filter 0.3s ease;
 }
-.project-overlay {
-  z-index: 1;
-  left: clamp(12px, 1.5vw, 20px);
-  right: clamp(12px, 1.5vw, 20px);
-  bottom: clamp(12px, 1.5vw, 20px);
+.project-caption {
+  width: 100%;
+  padding: clamp(9px, 1vw, 14px) clamp(10px, 1.25vw, 17px)
+    clamp(10px, 1.1vw, 15px);
+  gap: clamp(3px, 0.4vw, 6px);
+  text-align: left;
 }
 .project-meta {
   min-width: 0;
-  gap: 6px;
+  align-items: flex-end;
+  gap: 5px;
   overflow-wrap: anywhere;
 }
-.project-meta > span {
+.project-meta-label {
+  display: block;
+  flex: 1 1 auto;
   min-width: 0;
+  max-width: 100%;
+  line-height: 1.3;
   overflow-wrap: anywhere;
+}
+.project-meta-label--sample {
+  font-size: clamp(0.625rem, 0.72vw, 0.75rem);
+  font-weight: 400;
+  line-height: 1.25;
 }
 .project-meta > svg {
   flex: 0 0 14px;
   width: 14px;
 }
 .project-title {
-  font-size: var(--type-card);
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  line-height: 1.2;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.project-type {
+  line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 .work-foot {
   gap: 18px;
@@ -2480,17 +2486,22 @@ main:focus {
     line-height: 1.65;
   }
   .project-grid {
-    grid-auto-rows: clamp(148px, 43vw, 205px);
+    grid-auto-rows: clamp(185px, 48vw, 220px);
     gap: 9px;
   }
-  .project-overlay {
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
+  .project-caption {
+    padding: 8px 9px 10px;
+    gap: 3px;
   }
   .project-title {
-    font-size: var(--type-body);
+    font-size: clamp(0.875rem, 3.4vw, 1rem);
     line-height: 1.25;
+  }
+  .project-type {
+    font-size: clamp(0.7rem, 2.8vw, 0.8rem);
+  }
+  .project-meta-label--sample {
+    font-size: clamp(0.625rem, 2.5vw, 0.7rem);
   }
   .film-band {
     min-height: 390px;
