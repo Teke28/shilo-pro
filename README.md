@@ -1,107 +1,149 @@
 # SHILO Production
 
-A responsive, bilingual portfolio for SHILO Production, featuring photography and videography work, services, TikTok links, contact information, and social profiles. The site is a client-side React application; its contact form opens an email draft and does not send or store submissions.
+SHILO Production is a bilingual (English and Amharic) React portfolio for a
+photography and video production studio based in Addis Ababa, Ethiopia. The
+site presents services, portfolio work, TikTok video links, social profiles,
+and contact information. Its contact form validates and encodes an email draft
+for the visitor's email application; it does not submit information to a
+server.
+
+- **Website:** [shilo-pro.vercel.app](https://shilo-pro.vercel.app/)
+- **Repository:** [Teke28/shilo-pro](https://github.com/Teke28/shilo-pro)
+
+## Features
+
+- English and Amharic language switching with the selected language saved in
+  local storage.
+- Responsive navigation and layouts, with reduced-motion support.
+- Portfolio categories, optimized responsive images, captions, and an
+  accessible image lightbox.
+- TikTok video cards that link to the supplied TikTok posts without hosting or
+  embedding video files.
+- Shared social links, contact details, and service and portfolio data.
+- Client-side contact validation and an encoded `mailto:` email draft.
+- Search and social-sharing metadata, a sitemap, and a robots file.
 
 ## Technology
 
-- React 19 and Vite 6
-- Tailwind CSS 4 processing and project styles in plain CSS
-- Framer Motion for section and interaction animation
-- Lucide React and custom SVG brand marks
-- Vitest, jsdom, and React Testing Library for interaction tests
+- React 19 and JavaScript (ES modules)
+- Vite 6 for development and production builds
+- Tailwind CSS 4 Vite integration and project styles in CSS
+- Framer Motion for animation
+- Lucide React and custom SVG brand icons
+- Vitest, jsdom, and React Testing Library
+- Prettier for formatting
 
 ## Project structure
 
 ```text
 public/
   favicon.svg
-  images/
-    photo1.jpg … photo20.jpg          # original JPEG sources
-    optimized/                        # responsive WebP derivatives
+  images/                  Original JPEGs and optimized WebP variants
+  robots.txt
+  sitemap.xml
 src/
-  App.jsx                             # homepage sections and page interactions
-  App.test.jsx                        # homepage integration tests
-  components/                         # shared header, footer, social, and reveal UI
-  main.jsx                            # React entry point
-  index.css                           # global styles and typography tokens
-  brand.css                           # site layout, components, and responsive rules
-  config/socialLinks.js               # configured social destinations
-  data/config.js                      # brand and contact information
-  data/content.js                     # portfolio and service data
-  data/vlogs.js                       # verified TikTok video URLs
-  data/tiktokVideos.js                # backward-compatible TikTok data alias
-  i18n/LanguageContext.jsx            # language preference and translations
-  i18n/translations.js                # English/Amharic strings
-  test/setup.js                       # test environment cleanup
-index.html                            # document metadata and application mount
-vite.config.js                        # Vite plugins and Vitest configuration
+  app/App.jsx              Homepage composition and interactions
+  components/
+    common/                Shared icons, reveal UI, and service icon mapping
+    layout/                Site header and footer
+  config/socialLinks.js    Shared social destinations
+  data/                    Brand, portfolio, service, social, and TikTok data
+  i18n/                    Language context and English/Amharic translations
+  sections/SocialFollow/   Social follow section
+  styles/                  Global and brand/responsive stylesheets
+  tests/                   Homepage tests and Vitest setup
+  utils/                   Responsive image and contact form helpers
+index.html                 Application entry point and SEO metadata
+vite.config.js             Vite plugins and Vitest configuration
+vercel.json                Static asset and page cache headers
 ```
 
-The original JPEGs are retained as source and fallback assets. The gallery, profile, and lightbox can select matching WebP sizes from `public/images/optimized/`. Keep each source image’s responsive variants available when changing its path or dimensions.
+Portfolio and service records live in separate `src/data/projects.js` and
+`src/data/services.js` modules. `src/data/content.js` re-exports both for
+compatibility with existing imports.
 
 ## Requirements
 
 - Node.js 20 or newer
 - npm
 
-## Install and run
+No environment variables are required for the current client-side application.
+
+## Install and run locally
+
+From the repository root:
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite.
+Open the local URL printed by Vite.
 
-## Tests and production build
+## Quality checks and production build
 
-Run the tests once:
+Run the test suite once:
 
 ```bash
-npm run test:run
+npm run test -- --run
 ```
 
-Run Vitest in watch mode:
+Other available checks and build commands:
 
 ```bash
-npm run test
-```
-
-Create and preview a production build:
-
-```bash
+npm run format:check
+npm run format
 npm run build
 npm run preview
 ```
 
-Vite prints the local preview address. The production output is written to `dist/`.
+The production build is written to `dist/`. `npm run preview` serves that
+build locally for a production-style check.
 
-## Updating content and contact details
+## Content and configuration
 
-- Update the brand name, phone, email, location, and profile image in `src/data/config.js`.
-- Update service and portfolio records in `src/data/content.js`. The ten entries identified as samples are marked with `isSample` and labeled in the gallery. The homepage selected-work count excludes entries marked as samples.
-- Add or edit TikTok video URLs in `src/data/vlogs.js`. The cards open on TikTok and do not embed or host video files. `src/data/tiktokVideos.js` remains a backward-compatible alias.
-- Update configured destinations for Facebook, Instagram, TikTok, Telegram, and WhatsApp in `src/config/socialLinks.js`.
-- Add matching Amharic strings in `src/i18n/translations.js` when adding visible English copy.
-- Store original photographs in `public/images/` and responsive derivatives in `public/images/optimized/`. Existing assets use 480, 800, 1200, 1600 pixel widths where the source supports them, plus the source-width derivative.
-
-## Language support
-
-The language selector switches between English and Amharic. The selected language is saved in local storage and updates the document’s `lang` attribute and page title.
-
-## Social integrations
-
-The five configured social destinations—Facebook, Instagram, TikTok, Telegram, and WhatsApp—are defined centrally in `src/config/socialLinks.js` and reused by the social, footer, and contact areas. Contact phone and email values are maintained in `src/data/config.js`.
+- Edit business name, description, phone, email, location, and profile image in
+  `src/data/config.js`.
+- Edit services in `src/data/services.js` and portfolio records in
+  `src/data/projects.js`. Sample entries use `isSample`; the selected-work
+  count excludes those entries. `src/data/content.js` re-exports both modules
+  for compatibility.
+- Edit the four configured TikTok posts in `src/data/vlogs.js`. The cards link
+  out to TikTok. `src/data/tiktokVideos.js` is retained as a compatibility
+  adapter for the earlier data shape.
+- Edit Facebook, Instagram, TikTok, Telegram, and WhatsApp destinations in
+  `src/config/socialLinks.js`.
+- Add translations for new visible text in `src/i18n/translations.js`.
+- Keep original photographs in `public/images/` and their responsive WebP
+  derivatives in `public/images/optimized/`. The responsive image helper
+  expects each requested variant to exist.
 
 ## Deployment
 
-The project builds to static files in `dist/` with `npm run build`. Hosting is on Vercel according to the project owner. This repository does not contain a `vercel.json` file, a linked `.vercel` project configuration, or a confirmed production URL; Vercel project settings are therefore managed outside this checkout. Configure the Vite build command (`npm run build`) and output directory (`dist`) in the Vercel project. Add canonical and absolute social-sharing URLs only after confirming the public domain.
+The production site is [https://shilo-pro.vercel.app/](https://shilo-pro.vercel.app/)
+and the repository is [https://github.com/Teke28/shilo-pro](https://github.com/Teke28/shilo-pro).
 
-## Formatting
+To deploy with Vercel, import the GitHub repository into a Vercel project and
+use the Vite defaults:
 
-Format the project with Prettier:
+- Install command: `npm install` (or `npm ci`)
+- Build command: `npm run build`
+- Output directory: `dist`
+- Environment variables: none required
 
-```bash
-npm run format
-npm run format:check
-```
+The checked-in `vercel.json` configures cache headers for the page, sitemap,
+robots file, static assets, images, and favicon. Keep that configuration when
+changing deployment settings. The site is a static client-side application;
+the contact form opens a `mailto:` draft and requires a visitor-configured
+email application to send a message.
+
+## Contributing
+
+Before proposing a change, preserve the existing English and Amharic content,
+social destinations, portfolio sources, and responsive image variants. Add
+translations with new user-facing copy, then run the formatting check, tests,
+and production build listed above.
+
+## License
+
+No license file is currently included in this repository.

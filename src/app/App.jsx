@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
-  ArrowDown,
   ArrowRight,
   ArrowUpRight,
   ChevronLeft,
@@ -10,27 +9,28 @@ import {
   Play,
   X,
 } from 'lucide-react';
-import { creator } from './data/config.js';
-import { projects, services } from './data/content.js';
-import { vlogs } from './data/vlogs.js';
-import { Localized, useLanguage } from './i18n/LanguageContext.jsx';
-import { serviceIcons } from './components/serviceIcons.js';
-import { Reveal, SectionIntro } from './components/Reveal.jsx';
-import SiteHeader from './components/SiteHeader.jsx';
-import SiteFooter from './components/SiteFooter.jsx';
-import SocialFollow from './components/SocialFollow.jsx';
+import { Reveal, SectionIntro } from '../components/common/Reveal.jsx';
 import {
-  InstagramBrandIcon,
   TelegramBrandIcon,
   TikTokIcon,
   WhatsAppBrandIcon,
-} from './components/BrandIcons.jsx';
-import { socialLinks } from './config/socialLinks.js';
-import { responsivePhoto } from './utils/responsivePhoto.js';
+} from '../components/common/BrandIcons.jsx';
+import SiteFooter from '../components/layout/SiteFooter.jsx';
+import SiteHeader from '../components/layout/SiteHeader.jsx';
+import { creator } from '../data/config.js';
+import { projects } from '../data/projects.js';
+import { vlogs } from '../data/vlogs.js';
+import { socialLinks } from '../config/socialLinks.js';
+import { Localized, useLanguage } from '../i18n/LanguageContext.jsx';
+import { responsivePhoto } from '../utils/responsivePhoto.js';
 import {
   createContactDraftUrl,
   validateContactForm,
-} from './utils/contactForm.js';
+} from '../utils/contactForm.js';
+import AboutSection from '../sections/About/AboutSection.jsx';
+import HeroSection from '../sections/Hero/HeroSection.jsx';
+import ServicesSection from '../sections/Services/ServicesSection.jsx';
+import SocialFollow from '../sections/SocialFollow/SocialFollow.jsx';
 
 const publishedVlogs = vlogs.filter(({ videoUrl }) => {
   try {
@@ -192,54 +192,7 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
         </a>
         <SiteHeader />
         <main id="main-content">
-          <section className="hero" id="home">
-            <div className="hero-image" />
-            <div className="hero-shade" />
-            <div className="hero-content">
-              <div className="hero-overline">
-                <span className="pulse" /> SHILO PRODUCTION{' '}
-                <span className="hero-place">
-                  BASED IN ADDIS ABABA, ETHIOPIA
-                </span>
-              </div>
-              <h1>
-                {language === 'am' ? (
-                  t('Stories worth feeling.')
-                ) : (
-                  <>
-                    Stories worth
-                    <br /> <em>feeling.</em>
-                  </>
-                )}
-              </h1>
-              <p className="hero-copy">
-                {t(creator.tagline)} {t(creator.heroDescription)}
-              </p>
-              <div className="hero-actions">
-                <a href="#work" className="button button-gold">
-                  {t('Explore our work')} <ArrowRight size={16} />
-                </a>
-                <a href="#about" className="text-link">
-                  {t('About the studio')} <ArrowDown size={15} />
-                </a>
-              </div>
-              <div className="hero-proof" aria-label={t('Portfolio overview')}>
-                <span className="hero-proof-count">
-                  {portfolioWorkCount.toString().padStart(2, '0')}
-                </span>
-                <span>{t('selected portfolio stories')}</span>
-              </div>
-              <div className="hero-bottom">
-                <span>
-                  {t('SCROLL TO EXPLORE')} <ArrowDown size={13} />
-                </span>
-                <span>PHOTO · FILM · DIGITAL</span>
-              </div>
-            </div>
-            <div className="hero-caption">
-              <span>SHILO PRODUCTION</span> CAPTURING MOMENTS · CREATING STORIES
-            </div>
-          </section>
+          <HeroSection portfolioWorkCount={portfolioWorkCount} />
           <div
             className={`ticker${tickerPaused ? ' ticker-paused' : ''}`}
             aria-label={t('Photography, film, and stories')}
@@ -267,143 +220,9 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
             </button>
           </div>
 
-          <section
-            className="about section-pad"
-            id="about"
-            aria-labelledby="about-heading"
-          >
-            <Reveal className="about-photo-reveal">
-              <div className="about-photo-wrap">
-                <img
-                  className="about-photo"
-                  src={creator.profileImage}
-                  {...responsivePhoto(
-                    creator.profileImage,
-                    852,
-                    '(max-width: 650px) 76vw, (max-width: 900px) 44vw, 34vw',
-                  )}
-                  alt={t('Portrait of the SHILO Production creator')}
-                  loading="lazy"
-                  decoding="async"
-                  width="852"
-                  height="1280"
-                />
-                <span className="photo-stamp">
-                  ALWAYS
-                  <br />
-                  LOOKING
-                  <br />
-                  CLOSER <i>✳</i>
-                </span>
-                <span className="photo-label">THE PERSON BEHIND THE LENS</span>
-                <a
-                  className="about-instagram"
-                  data-platform="instagram"
-                  href={socialLinks.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t('Open SHILO Production on Instagram')}
-                >
-                  <InstagramBrandIcon
-                    className="social-brand-icon social-brand-icon--instagram"
-                    size={17}
-                  />
-                  <span>@mame1431m</span>
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
-              </div>
-            </Reveal>
-            <div className="about-copy">
-              <Reveal className="about-reveal" delay={0.05}>
-                <span className="eyebrow">{t('01 — THE STUDIO')}</span>
-                <h2 id="about-heading">{t('A LITTLE ABOUT THE STUDIO')}</h2>
-              </Reveal>
-              <Reveal className="about-reveal" delay={0.12}>
-                <p className="about-motto">
-                  <strong>{t('Curiosity first.')}</strong> {t('Camera second.')}
-                </p>
-                <p className="lead">
-                  I believe the best images don’t just show you something. They
-                  make you feel something.
-                </p>
-              </Reveal>
-              <Reveal className="about-reveal" delay={0.19}>
-                <p className="body-copy">
-                  From the quiet in-between moments to the energy of a packed
-                  dance floor, I make photographs and films that feel honest,
-                  considered and unmistakably human. Every project starts with
-                  listening, then finding the light in the story only you can
-                  tell.
-                </p>
-              </Reveal>
-              <Reveal className="about-reveal" delay={0.26}>
-                <div className="skill-list">
-                  {[
-                    'Photography',
-                    'Cinematography',
-                    'Creative direction',
-                    'Video editing',
-                    'Social content',
-                  ].map((service) => (
-                    <a
-                      key={service}
-                      href="#services"
-                      aria-label={`${t('Services')}: ${t(service)}`}
-                    >
-                      {t(service)} <ArrowUpRight size={13} aria-hidden="true" />
-                    </a>
-                  ))}
-                </div>
-              </Reveal>
-              <Reveal className="about-reveal" delay={0.33}>
-                <a className="about-cta" href="#contact">
-                  <span>{t('Let’s make something meaningful')}</span>
-                  <ArrowRight size={19} aria-hidden="true" />
-                </a>
-              </Reveal>
-            </div>
-          </section>
+          <AboutSection />
 
-          <section className="services section-pad" id="services">
-            <Reveal>
-              <SectionIntro
-                kicker="What I do"
-                title={
-                  <>
-                    A good story can
-                    <br />
-                    <em>take many forms.</em>
-                  </>
-                }
-                side="01 — SERVICES"
-              >
-                Whatever the brief, the approach stays the same: make it
-                thoughtful, make it beautiful, make it matter.
-              </SectionIntro>
-            </Reveal>
-            <div className="service-grid">
-              {services.map((s, i) => {
-                const Icon = serviceIcons[s.icon];
-                return (
-                  <Reveal key={s.title} delay={i * 0.05}>
-                    <article className="service-card">
-                      <span className="service-num">{s.num}</span>
-                      <Icon
-                        className="service-icon"
-                        size={21}
-                        strokeWidth={1.5}
-                      />
-                      <h3>{s.title}</h3>
-                      <p>{s.text}</p>
-                      <a href="#contact" aria-label={`Ask about ${s.title}`}>
-                        <ArrowUpRight size={17} />
-                      </a>
-                    </article>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </section>
+          <ServicesSection />
 
           <section className="work section-pad" id="work">
             <Reveal>

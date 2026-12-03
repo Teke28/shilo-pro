@@ -4,7 +4,7 @@ import {
   TelegramBrandIcon,
   TikTokIcon,
   WhatsAppBrandIcon,
-} from '../components/BrandIcons.jsx';
+} from '../components/common/BrandIcons.jsx';
 
 export const socialPlatforms = [
   {

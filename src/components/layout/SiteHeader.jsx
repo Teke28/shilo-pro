@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
-import { creator } from '../data/config.js';
-import { Localized, useLanguage } from '../i18n/LanguageContext.jsx';
+import { creator } from '../../data/config.js';
+import { Localized, useLanguage } from '../../i18n/LanguageContext.jsx';
 
 const navigation = [
   ['About', '#about'],

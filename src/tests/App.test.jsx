@@ -1,20 +1,20 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import App from './App.jsx';
-import { LanguageProvider } from './i18n/LanguageContext.jsx';
-import { socialLinks } from './config/socialLinks.js';
-import { creator } from './data/config.js';
-import { projects } from './data/content.js';
-import { vlogs } from './data/vlogs.js';
-import { translations } from './i18n/translations.js';
-import { responsivePhoto } from './utils/responsivePhoto.js';
+import App from '../app/App.jsx';
+import { socialLinks } from '../config/socialLinks.js';
+import { creator } from '../data/config.js';
+import { projects } from '../data/projects.js';
+import { vlogs } from '../data/vlogs.js';
+import { LanguageProvider } from '../i18n/LanguageContext.jsx';
+import { translations } from '../i18n/translations.js';
+import { responsivePhoto } from '../utils/responsivePhoto.js';
 import {
   createContactDraftUrl,
   validateContactForm,
-} from './utils/contactForm.js';
+} from '../utils/contactForm.js';
 
 function renderApp(appProps = {}) {
   return render(
@@ -319,6 +319,11 @@ describe('SHILO Production homepage', () => {
       expect(existsSync(resolve('public', path.slice(1)))).toBe(true);
       const { srcSet = '' } = responsivePhoto(path, width, '100vw');
       expect(srcSet).not.toBe('');
+      expect(
+        srcSet
+          .split(', ')
+          .map((candidate) => Number.parseInt(candidate.split(' ')[1], 10)),
+      ).toContain(width);
 
       for (const candidate of srcSet.split(', ')) {
         const [variantPath, descriptor] = candidate.split(' ');
@@ -335,6 +340,28 @@ describe('SHILO Production homepage', () => {
       {
       },
     );
+  });
+
+  it('uses existing local image assets for stylesheet backgrounds and page metadata', () => {
+    const assetSources = [
+      readFileSync(resolve('src/styles/brand.css'), 'utf8'),
+      readFileSync(resolve('index.html'), 'utf8'),
+    ];
+    const imagePaths = [
+      ...new Set(
+        assetSources.flatMap((source) =>
+          [...source.matchAll(/\/images\/[^\s'"<>)]*/g)].map(([path]) =>
+            path.replace(/^https?:\/\/[^/]+/, ''),
+          ),
+        ),
+      ),
+    ];
+
+    expect(imagePaths.length).toBeGreaterThan(0);
+    for (const imagePath of imagePaths) {
+      expect(existsSync(resolve('public', imagePath.slice(1)))).toBe(true);
+    }
+    expect(existsSync(resolve('public/favicon.svg'))).toBe(true);
   });
 
   it('switches to Amharic and persists the selected language', async () => {

@@ -1,8 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
-import { socialLinks } from '../config/socialLinks.js';
-import { socialPlatforms } from '../data/socialPlatforms.js';
-import { Localized, useLanguage } from '../i18n/LanguageContext.jsx';
-import { Reveal, SectionIntro } from './Reveal.jsx';
+import { Reveal, SectionIntro } from '../../components/common/Reveal.jsx';
+import { socialLinks } from '../../config/socialLinks.js';
+import { socialPlatforms } from '../../data/socialPlatforms.js';
+import { Localized, useLanguage } from '../../i18n/LanguageContext.jsx';
 
 export default function SocialFollow() {
   const { t, language } = useLanguage();

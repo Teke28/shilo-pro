@@ -16,7 +16,12 @@ export function responsivePhoto(path, nativeWidth, sizes) {
   const stem = path
     .replace('/images/', '/images/optimized/')
     .replace(/\.jpg$/, '');
-  const widths = RESPONSIVE_WIDTHS.filter((width) => width <= nativeWidth);
+  const widths = [
+    ...new Set([
+      ...RESPONSIVE_WIDTHS.filter((width) => width <= nativeWidth),
+      nativeWidth,
+    ]),
+  ].sort((first, second) => first - second);
   if (widths.length === 0) {
     // prettier-ignore
     return {

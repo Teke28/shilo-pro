@@ -1,9 +1,9 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App.jsx';
+import App from './app/App.jsx';
 import { LanguageProvider } from './i18n/LanguageContext.jsx';
-import './index.css';
-import './brand.css';
+import './styles/index.css';
+import './styles/brand.css';
 
 const rootElement = document.getElementById('root');
 

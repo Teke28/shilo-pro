@@ -6,12 +6,12 @@ import {
   Palette,
   Phone,
 } from 'lucide-react';
-import { socialLinks } from '../config/socialLinks.js';
-import { creator } from '../data/config.js';
-import { services } from '../data/content.js';
-import { socialPlatforms } from '../data/socialPlatforms.js';
-import { Localized, useLanguage } from '../i18n/LanguageContext.jsx';
-import { serviceIcons } from './serviceIcons.js';
+import { serviceIcons } from '../common/serviceIcons.js';
+import { socialLinks } from '../../config/socialLinks.js';
+import { creator } from '../../data/config.js';
+import { services } from '../../data/services.js';
+import { socialPlatforms } from '../../data/socialPlatforms.js';
+import { Localized, useLanguage } from '../../i18n/LanguageContext.jsx';
 
 const footerNavigation = [
   ['Home', '#home'],
