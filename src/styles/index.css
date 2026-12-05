@@ -189,7 +189,7 @@ button {
 }
 @keyframes slowzoom {
   to {
-    transform: scale(1.055);
+    transform: scale(1.025);
   }
 }
 .hero-content {

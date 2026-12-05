@@ -27,10 +27,35 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title =
+    const metadata =
       language === 'am'
-        ? 'SHILO Production — አፍታዎችን መያዝ፣ ታሪኮችን መፍጠር'
-        : 'SHILO Production — Capturing Moments, Creating Stories';
+        ? {
+            title: 'SHILO Production — በአዲስ አበባ የፎቶግራፍ አንሺና የፊልም ፈጣሪ',
+            description:
+              'እኔ በአዲስ አበባ፣ ኢትዮጵያ የምኖር የፎቶግራፍና የፊልም ፈጣሪ ነኝ። እውነተኛ አፍታዎችን ለመያዝና ታሪኮችን በጥንቃቄ ለመተረክ ፎቶዎችን፣ ፊልሞችን እና የማህበራዊ ሚዲያ ይዘትን እፈጥራለሁ።',
+          }
+        : {
+            title:
+              'SHILO Production — Photographer & Filmmaker in Addis Ababa, Ethiopia',
+            description:
+              'I am a photographer and filmmaker based in Addis Ababa, Ethiopia. I create photography, films, and social media content that capture genuine moments and tell stories with care.',
+          };
+    document.title = metadata.title;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute('content', metadata.description);
+    document
+      .querySelector('meta[property="og:title"]')
+      ?.setAttribute('content', metadata.title);
+    document
+      .querySelector('meta[property="og:description"]')
+      ?.setAttribute('content', metadata.description);
+    document
+      .querySelector('meta[name="twitter:title"]')
+      ?.setAttribute('content', metadata.title);
+    document
+      .querySelector('meta[name="twitter:description"]')
+      ?.setAttribute('content', metadata.description);
     try {
       localStorage.setItem(storageKey, language);
     } catch {

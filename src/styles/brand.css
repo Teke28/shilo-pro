@@ -2783,17 +2783,26 @@ main:focus {
 /* Phase 2 presentation refinements */
 @media (min-width: 1280px) {
   .hero-image {
-    background-position: center 48%;
+    background-size: auto 100%;
+    background-position: right center;
   }
 }
 @media (min-width: 768px) and (max-width: 1279px) {
   .hero-image {
-    background-position: center 44%;
+    background-size: auto 100%;
+    background-position: right center;
   }
 }
 @media (max-width: 767px) {
   .hero-image {
-    background-position: center 50%;
+    background-size: cover;
+    background-position: 60% center;
+  }
+}
+@media (max-width: 767px) and (orientation: landscape) {
+  .hero-image {
+    background-size: auto 100%;
+    background-position: right center;
   }
 }
 @media (min-width: 901px) and (max-width: 1100px) {
@@ -2833,6 +2842,39 @@ main:focus {
   }
   .image-modal > div {
     padding: 13px 17px 16px;
+  }
+}
+
+/* Large-screen content width and touch-target refinements */
+.menu-toggle {
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+.menu-toggle:hover {
+  color: var(--gold);
+  background: rgba(200, 168, 117, 0.1);
+}
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  min-height: 46px;
+}
+.contact-form textarea {
+  min-height: 96px;
+}
+@media (min-width: 1920px) {
+  .section-pad {
+    padding-inline: max(7.2vw, calc((100vw - var(--content-width)) / 2));
   }
 }
 @media (prefers-reduced-motion: reduce) {

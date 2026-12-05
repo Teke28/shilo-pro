@@ -41,12 +41,12 @@ export default function SiteFooter() {
               <span className="brand-mark">SP</span>
               <span>
                 {creator.brand}
-                <small>CAPTURING MOMENTS · CREATING STORIES</small>
+                <small>{t('I CAPTURE MOMENTS · I TELL STORIES')}</small>
               </span>
             </a>
-            <p className="footer-description">{creator.bio}</p>
+            <p className="footer-description">{t(creator.bio)}</p>
             <p className="footer-slogan">{t(creator.tagline)}</p>
-            <div className="footer-socials" aria-label={t('Connect with us')}>
+            <div className="footer-socials" aria-label={t('Connect with me')}>
               {socialPlatforms.map(({ key, title, Icon }) => (
                 <a
                   key={key}
@@ -86,7 +86,7 @@ export default function SiteFooter() {
           </nav>
 
           <section className="footer-column">
-            <h2>{t('Our services')}</h2>
+            <h2>{t('My services')}</h2>
             <ul className="footer-service-list">
               {services.map((service) => {
                 const Icon = serviceIcons[service.icon];
@@ -128,12 +128,12 @@ export default function SiteFooter() {
             <h2>{t('Graphic Designer')}</h2>
             <p className="footer-design-copy">
               {t(
-                'Thoughtful graphic design for brands, campaigns, and stories that deserve to stand out.',
+                'I create thoughtful graphic design for brands, campaigns, and stories that deserve to stand out.',
               )}
             </p>
             <a className="footer-design-link" href="#contact">
               <Palette size={17} strokeWidth={1.6} />
-              <span>{t('Contact us to discuss graphic design')}</span>
+              <span>{t('Contact me to discuss graphic design')}</span>
               <ArrowRight size={15} />
             </a>
           </section>

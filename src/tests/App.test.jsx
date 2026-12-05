@@ -13,6 +13,7 @@ import App from '../app/App.jsx';
 import { socialLinks } from '../config/socialLinks.js';
 import { creator } from '../data/config.js';
 import { projects } from '../data/projects.js';
+import { services } from '../data/services.js';
 import { vlogs } from '../data/vlogs.js';
 import { LanguageProvider } from '../i18n/LanguageContext.jsx';
 import { translations } from '../i18n/translations.js';
@@ -387,7 +388,59 @@ describe('SHILO Production homepage', () => {
 
   it('switches to Amharic and persists the selected language', async () => {
     const user = userEvent.setup();
+    const metadataSelectors = [
+      ['name', 'description'],
+      ['property', 'og:title'],
+      ['property', 'og:description'],
+      ['name', 'twitter:title'],
+      ['name', 'twitter:description'],
+    ];
+    metadataSelectors.forEach(([attribute, value]) => {
+      const selector = `meta[${attribute}="${value}"]`;
+      if (!document.querySelector(selector)) {
+        const meta = document.createElement('meta');
+        meta.setAttribute(attribute, value);
+        document.head.append(meta);
+      }
+    });
     renderApp();
+    const aboutCopy =
+      'Based in Addis Ababa, Ethiopia, I create photography, films, and social media content. I begin every project by listening to your ideas and understanding your story. Creativity, attention to detail, and respect for the people in front of my camera guide my work. My goal is to create meaningful visuals that capture genuine moments and tell stories with authenticity.';
+    expect(
+      screen.getByRole('heading', {
+        name: 'A LITTLE ABOUT ME',
+      }),
+    ).toBeTruthy();
+    expect(document.querySelector('.about-copy .body-copy').textContent).toBe(
+      aboutCopy,
+    );
+    expect(
+      [...document.querySelectorAll('.brand small')].every(
+        (slogan) => slogan.textContent === 'I CAPTURE MOMENTS · I TELL STORIES',
+      ),
+    ).toBe(true);
+    expect(document.querySelector('.footer-slogan').textContent).toBe(
+      creator.tagline,
+    );
+    expect(document.title).toBe(
+      'SHILO Production — Photographer & Filmmaker in Addis Ababa, Ethiopia',
+    );
+    expect(
+      document.querySelector('meta[name="description"]').content,
+    ).toContain('photographer and filmmaker based in Addis Ababa, Ethiopia');
+    expect(
+      document.querySelector('meta[property="og:description"]').content,
+    ).toBe(document.querySelector('meta[name="description"]').content);
+    expect(
+      document.querySelector('meta[name="twitter:description"]').content,
+    ).toBe(document.querySelector('meta[name="description"]').content);
+    expect(document.querySelector('.service-card p').textContent).toBe(
+      services[0].text,
+    );
+    expect(document.body.textContent).toMatch(/I create|I capture|I tell/);
+    expect(document.body.textContent).not.toMatch(
+      /\b(we|our|us|company|agency|team)\b/i,
+    );
     expect(screen.getByLabelText('Your name')).toBeTruthy();
     expect(screen.getByLabelText('Email address')).toBeTruthy();
     expect(screen.getByLabelText('Phone number')).toBeTruthy();
@@ -417,13 +470,91 @@ describe('SHILO Production homepage', () => {
 
     expect(
       await screen.findByRole('heading', {
-        name: 'ስለ ስቱዲዮው ጥቂት ቃል',
+        name: 'ስለ እኔ በጥቂቱ',
       }),
     ).toBeTruthy();
+    expect(document.querySelector('.about-copy .body-copy').textContent).toBe(
+      translations.am[aboutCopy],
+    );
     expect(
       screen.getByRole('heading', {
         name: 'ለመተረክ ያሰቡት ታሪክ አለ?',
       }),
+    ).toBeTruthy();
+    expect(document.querySelector('.hero-place').textContent.trim()).toBe(
+      translations.am['BASED IN ADDIS ABABA, ETHIOPIA'],
+    );
+    expect(document.querySelector('.hero-caption').textContent).toContain(
+      translations.am['I CAPTURE MOMENTS · I TELL STORIES'],
+    );
+    expect(
+      [...document.querySelectorAll('.brand small')].every(
+        (slogan) =>
+          slogan.textContent ===
+          translations.am['I CAPTURE MOMENTS · I TELL STORIES'],
+      ),
+    ).toBe(true);
+    expect(document.querySelector('.footer-slogan').textContent).toBe(
+      translations.am[creator.tagline],
+    );
+    expect(document.title).toBe(
+      'SHILO Production — በአዲስ አበባ የፎቶግራፍ አንሺና የፊልም ፈጣሪ',
+    );
+    expect(
+      document.querySelector('meta[name="description"]').content,
+    ).toContain('አዲስ አበባ፣ ኢትዮጵያ');
+    expect(document.querySelector('meta[property="og:title"]').content).toBe(
+      document.title,
+    );
+    expect(
+      document.querySelector('meta[property="og:description"]').content,
+    ).toBe(document.querySelector('meta[name="description"]').content);
+    expect(document.querySelector('meta[name="twitter:title"]').content).toBe(
+      document.title,
+    );
+    expect(
+      document.querySelector('meta[name="twitter:description"]').content,
+    ).toBe(document.querySelector('meta[name="description"]').content);
+    expect(document.querySelector('.hero-copy').textContent).toContain(
+      translations.am[creator.tagline],
+    );
+    expect(document.querySelector('.hero-copy').textContent).toContain(
+      translations.am[creator.heroDescription],
+    );
+    expect(document.querySelector('.photo-label').textContent.trim()).toBe(
+      translations.am['THE PERSON BEHIND THE LENS'],
+    );
+    expect(document.querySelector('.about-copy .lead').textContent).toBe(
+      translations.am[
+        'I believe the best images do more than show you something; they help you feel it.'
+      ],
+    );
+    expect(document.querySelector('.about-copy .body-copy').textContent).toBe(
+      translations.am[
+        'Based in Addis Ababa, Ethiopia, I create photography, films, and social media content. I begin every project by listening to your ideas and understanding your story. Creativity, attention to detail, and respect for the people in front of my camera guide my work. My goal is to create meaningful visuals that capture genuine moments and tell stories with authenticity.'
+      ],
+    );
+    services.forEach((service, index) => {
+      expect(translations.am[service.title]).toBeTruthy();
+      expect(translations.am[service.text]).toBeTruthy();
+      expect(
+        document.querySelectorAll('.service-card h3')[index].textContent,
+      ).toBe(translations.am[service.title]);
+      expect(
+        document.querySelectorAll('.service-card p')[index].textContent,
+      ).toBe(translations.am[service.text]);
+    });
+    expect(document.querySelector('.footer-description').textContent).toBe(
+      translations.am[creator.bio],
+    );
+    expect(document.querySelector('.service-card p').textContent).toBe(
+      translations.am[services[0].text],
+    );
+    expect(screen.getAllByText(translations.am['Sample work']).length).toBe(
+      projects.filter((project) => project.isSample).length,
+    );
+    expect(
+      translations.am['Watch selected SHILO Production videos on TikTok.'],
     ).toBeTruthy();
     expect(
       screen.getByRole('heading', {
@@ -490,6 +621,7 @@ describe('SHILO Production homepage', () => {
 
     projects.forEach((project, index) => {
       expect(translations.am[project.title]).toBeTruthy();
+      expect(translations.am[project.note]).toBeTruthy();
       expect(
         document.querySelectorAll('.project-title')[index].textContent,
       ).toBe(translations.am[project.title]);

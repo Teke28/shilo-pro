@@ -3,12 +3,12 @@ export const translations = {
   en: {
   },
   am: {
-    About: 'ስለ እኛ',
+    About: 'ስለ እኔ',
     Services: 'አገልግሎቶች',
-    Work: 'ሥራዎቻችን',
+    Work: 'ሥራዬ',
     'Let’s talk': 'እንነጋገር',
-    '01 — THE STUDIO': '01 — ስቱዲዮው',
-    'A LITTLE ABOUT THE STUDIO': 'ስለ ስቱዲዮው ጥቂት ቃል',
+    '01 — ABOUT ME': '01 — ስለ እኔ',
+    'A LITTLE ABOUT ME': 'ስለ እኔ በጥቂቱ',
     'Skip to content': 'ወደ ዋናው ይዘት ይሂዱ',
     'image preview': 'የምስል ቅድመ እይታ',
     'Open menu': 'ምናሌውን ይክፈቱ',
@@ -17,7 +17,7 @@ export const translations = {
     'Switch to English': 'ወደ እንግሊዝኛ ይቀይሩ',
     'Switch to Amharic': 'ወደ አማርኛ ይቀይሩ',
     Language: 'ቋንቋ',
-    'Capturing Moments, Creating Stories.': 'አፍታዎችን እንይዛለን፣ ታሪኮችን እንፈጥራለን።',
+    'I capture moments. I tell stories.': 'አፍታዎችን እይዛለሁ፤ ታሪኮችን እተርካለሁ።',
     'Stories worth feeling.': 'ልብን የሚነኩ ታሪኮች።',
     'Frames from the feeling.': 'ስሜትን የሚያነሳሱ ምስሎች።',
     'Name:': 'ስም፦',
@@ -42,15 +42,13 @@ export const translations = {
     'Connect with SHILO Production': 'ከSHILO Production ጋር ይገናኙ',
     'TikTok Videos': 'የTikTok ቪዲዮዎች',
     'TikTok videos are coming soon.': 'የTikTok ቪዲዮዎች በቅርቡ ይቀርባሉ።',
-    'Visit our TikTok profile to see the latest videos.':
-      'የቅርብ ጊዜ ቪዲዮዎቻችንን ለማየት የTikTok መገለጫችንን ይጎብኙ።',
     'Visit TikTok profile': 'የTikTok መገለጫን ይጎብኙ',
     'Watch on TikTok:': 'በTikTok ይመልከቱ፦',
     'SHILO PRODUCTION / VLOG': 'SHILO PRODUCTION / ቭሎግ',
     Stories: 'ታሪኮች',
     'in Motion': 'በእንቅስቃሴ',
-    'Four verified SHILO Production posts, ready to watch on TikTok.':
-      'የSHILO Production በTikTok የተለጠፉ አራት ቪዲዮዎችን ይመልከቱ።',
+    'Watch selected SHILO Production videos on TikTok.':
+      'በTikTok ላይ የSHILO Production የተመረጡ ቪዲዮዎችን ይመልከቱ።',
     'Original TikTok post': 'በTikTok ያለው ዋና ልጥፍ',
     'opens in a new tab': 'በአዲስ ታብ ይከፈታል',
     'Watch Vlog clip': 'የቭሎግ ቪዲዮን ይመልከቱ',
@@ -59,36 +57,36 @@ export const translations = {
     Portfolio: 'ፖርትፎሊዮ',
     Contact: 'አድራሻና ግንኙነት',
     'Quick navigation': 'ፈጣን አሰሳ',
-    'Our services': 'አገልግሎቶቻችን',
+    'My services': 'የማቀርባቸው አገልግሎቶች',
     'Contact information': 'የግንኙነት መረጃ',
     'Footer navigation': 'የግርጌ አሰሳ',
-    'Connect with us': 'ከእኛ ጋር ይገናኙ',
+    'Connect with me': 'ከእኔ ጋር ይገናኙ',
     'All rights reserved.': 'መብቶቹ በሙሉ የተጠበቁ ናቸው።',
     'Email SHILO Production': 'ለSHILO Production ኢሜይል ይላኩ',
     'Call SHILO Production': 'ለSHILO Production ይደውሉ',
     'Graphic Designer': 'ግራፊክ ዲዛይነር',
-    'Thoughtful graphic design for brands, campaigns, and stories that deserve to stand out.':
-      'ለብራንዶች፣ ዘመቻዎች እና ልዩ ሆነው መታየት ለሚገባቸው ታሪኮች በጥንቃቄ የተዘጋጀ ግራፊክ ዲዛይን።',
-    'Contact us to discuss graphic design': 'ስለ ግራፊክ ዲዛይን ለመወያየት ያግኙን',
-    'Sample — replace with SHILO work': 'የናሙና ሥራ — በSHILO ሥራ የሚተካ',
+    'I create thoughtful graphic design for brands, campaigns, and stories that deserve to stand out.':
+      'ለብራንዶች፣ ዘመቻዎች እና ልዩ ሆነው መታየት ለሚገባቸው ታሪኮች በጥንቃቄ የተዘጋጀ ግራፊክ ዲዛይን እፈጥራለሁ።',
+    'Contact me to discuss graphic design': 'ስለ ግራፊክ ዲዛይን ለመወያየት ያግኙኝ',
+    'Sample work': 'የናሙና ሥራ',
     'Open Facebook link': 'የFacebook አገናኙን ይክፈቱ',
     'Opening email app…': 'የኢሜይል መተግበሪያውን በመክፈት ላይ…',
     'Open email draft': 'የኢሜይል ረቂቅ ይክፈቱ',
     'Your email app should open with an email draft addressed to':
       'የኢሜይል መተግበሪያዎ ለዚህ አድራሻ የተዘጋጀ ረቂቅ መክፈት አለበት፦',
-    'If it does not open, email us directly at':
-      'ካልተከፈተ፣ በቀጥታ በዚህ አድራሻ ኢሜይል ይላኩ፦',
+    'If it does not open, email me directly at':
+      'ካልተከፈተ፣ በቀጥታ በዚህ አድራሻ ኢሜይል ይላኩልኝ፦',
     'This form opens your email app; it does not send or store your information.':
       'ይህ ቅጽ የኢሜይል መተግበሪያዎን ይከፍታል፤ መረጃዎን አይልክም ወይም አያስቀምጥም።',
     'Follow Facebook profile': 'የFacebook መገለጫን ይከተሉ',
     'Follow Instagram profile': 'የInstagram መገለጫን ይከተሉ',
     'Follow TikTok profile': 'የTikTok መገለጫን ይከተሉ',
-    'SHILO Production creates thoughtful photographs and cinematic films, capturing honest moments and telling stories with care.':
-      'SHILO Production ትርጉም ያላቸውን ፎቶዎችና ሲኒማዊ ፊልሞች በጥንቃቄ ይፈጥራል፤ እውነተኛ አፍታዎችን በማስቀመጥ ታሪኮችን ይተርካል።',
+    'I create photography, films, and social content with care, capturing genuine moments and telling each story with honesty.':
+      'ፎቶግራፍ፣ ፊልም እና የማህበራዊ ሚዲያ ይዘትን በጥንቃቄ እፈጥራለሁ፤ እውነተኛ አፍታዎችን እይዛለሁ፣ ታሪኮችንም በቅንነት እተርካለሁ።',
     'primary-navigation': 'ዋና ምናሌ',
     'Follow on': 'በ',
     ALWAYS: 'ሁልጊዜ',
-    LOOKING: 'እየተመለከትን',
+    LOOKING: 'እመለከታለሁ',
     CLOSER: 'በጥልቀት',
     '01 — SERVICES': '01 — አገልግሎቶች',
     'Previous image': 'ወደ ቀዳሚው ምስል ይሂዱ',
@@ -100,14 +98,16 @@ export const translations = {
     '+251 …': '+251 …',
     'URL NEEDED': 'URL ያስፈልጋል',
     'Addis Ababa, Ethiopia': 'አዲስ አበባ፣ ኢትዮጵያ',
-    'CAPTURING MOMENTS · CREATING STORIES': 'አፍታዎችን እንይዛለን · ታሪኮችን እንፈጥራለን',
+    'I CAPTURE MOMENTS · I TELL STORIES': 'አፍታዎችን እይዛለሁ · ታሪኮችን እተርካለሁ',
+    'I capture people, places, and little moments in my work.':
+      'ሰዎችን፣ ቦታዎችን እና ውድ አፍታዎችን በሥራዬ እይዛለሁ።',
     'BASED IN ADDIS ABABA, ETHIOPIA': 'በአዲስ አበባ፣ ኢትዮጵያ የተመሠረተ',
     'Stories worth': 'ልብን የሚነኩ',
     'feeling.': 'ታሪኮች።',
-    'Photography, film, and creative content made with care.':
-      'ፎቶግራፊ፣ ፊልም እና የፈጠራ ይዘቶችን በጥንቃቄ እንፈጥራለን።',
-    'Explore our work': 'ሥራዎቻችንን ይመልከቱ',
-    'About the studio': 'ስለ ስቱዲዮው',
+    'I create photography, films, and social media content around your story.':
+      'በታሪክዎ ላይ ያተኮሩ ፎቶዎችን፣ ፊልሞችን እና የማህበራዊ ሚዲያ ይዘቶችን እፈጥራለሁ።',
+    'Explore my work': 'ሥራዬን ይመልከቱ',
+    'About me': 'ስለ እኔ',
     'SCROLL TO EXPLORE': 'ለማሰስ ወደ ታች ይሸብልሉ',
     'PHOTO · FILM · DIGITAL': 'ፎቶ · ፊልም · ዲጂታል',
     'Portfolio overview': 'የፖርትፎሊዮ አጠቃላይ እይታ',
@@ -120,43 +120,43 @@ export const translations = {
     'Photography, film, and stories': 'ፎቶግራፊ፣ ፊልም እና ታሪኮች',
     'Portrait of the creator': 'የፈጣሪው ምስል',
     'SHILO Production profile': 'የ SHILO Production መገለጫ ምስል',
-    'ALWAYS LOOKING CLOSER': 'ሁልጊዜ በጥልቀት እንመለከታለን',
+    'ALWAYS LOOKING CLOSER': 'ሁልጊዜ በጥልቀት እመለከታለሁ',
     'THE PERSON BEHIND THE LENS': 'ከካሜራው ጀርባ ያለው ፈጣሪ',
     'A little about me': 'ስለ እኔ በጥቂቱ',
     'Curiosity first.': 'መጀመሪያ ጉጉት።',
     'Camera second.': 'ከዚያ ካሜራ።',
-    'I believe the best images don’t just show you something. They make you feel something.':
-      'ምርጥ ምስሎች አንድን ነገር ብቻ አያሳዩም፤ ስሜትም ያስተላልፋሉ።',
-    'From the quiet in-between moments to the energy of a packed dance floor, I make photographs and films that feel honest, considered and unmistakably human. Every project starts with listening, then finding the light in the story only you can tell.':
-      'ከጸጥታ የተሞሉ የመካከል አፍታዎች እስከ ደማቅ የዳንስ ወለል ድረስ፣ እውነተኛና ሰዋዊ ስሜት ያላቸውን ፎቶዎችና ፊልሞች እፈጥራለሁ። እያንዳንዱ ፕሮጀክት በማዳመጥ ይጀምራል፤ ከዚያም እርስዎ ብቻ በሚነግሩት ታሪክ ውስጥ ያለውን ብርሃን አብረን እናገኛለን።',
+    'I believe the best images do more than show you something; they help you feel it.':
+      'ምርጥ ምስሎች አንድን ነገር ከማሳየት በላይ ያደርጋሉ፤ ስሜትንም ያስተላልፋሉ።',
+    'Based in Addis Ababa, Ethiopia, I create photography, films, and social media content. I begin every project by listening to your ideas and understanding your story. Creativity, attention to detail, and respect for the people in front of my camera guide my work. My goal is to create meaningful visuals that capture genuine moments and tell stories with authenticity.':
+      'አዲስ አበባ፣ ኢትዮጵያን መሠረት አድርጌ፣ ፎቶግራፍ፣ ፊልሞች እና የማህበራዊ ሚዲያ ይዘት እፈጥራለሁ። በእያንዳንዱ ፕሮጀክት ሐሳብዎን በማዳመጥና ታሪክዎን በመረዳት እጀምራለሁ። ፈጠራ፣ ለዝርዝር ትኩረት መስጠት እና በካሜራዬ ፊት ላሉ ሰዎች አክብሮት ሥራዬን ይመራሉ። ግቤ እውነተኛ አፍታዎችን የሚይዙና ታሪኮችን በቅንነት የሚተርኩ ትርጉም ያላቸው ምስሎችን መፍጠር ነው።',
     Cinematography: 'የሲኒማ ቀረጻ',
     'Creative direction': 'የፈጠራ አቅጣጫ',
     'Video editing': 'የቪዲዮ ማስተካከያ',
     'Social content': 'የማህበራዊ ሚዲያ ይዘት',
-    'Let’s make something meaningful': 'ትርጉም ያለው ሥራ አብረን እንሥራ',
+    'Let’s make something meaningful': 'ከእኔ ጋር ትርጉም ያለው ሥራ ይፍጠሩ',
     'What I do': 'የምሠራው',
     'A good story can': 'ጥሩ ታሪክ',
     'take many forms.': 'በብዙ መንገዶች ሊነገር ይችላል።',
     'Whatever the brief, the approach stays the same: make it thoughtful, make it beautiful, make it matter.':
-      'የፕሮጀክቱ ዓይነት ምንም ይሁን፣ አቀራረቤ አንድ ነው፤ በጥልቀት ማሰብ፣ በውበት መፍጠር፣ ትርጉም ያለው ሥራ መሥራት።',
+      'የፕሮጀክቱ ዓይነት ምንም ይሁን፣ አቀራረቤ አንድ ነው፤ በጥልቀት አስባለሁ፣ በውበት እፈጥራለሁ፣ ትርጉም ያለው ሥራ አቀርባለሁ።',
     Photography: 'ፎቶግራፊ',
     Filmmaking: 'ፊልም ሥራ',
     'Short-form content': 'አጭር የቪዲዮ ይዘት',
     'Post-production': 'የድህረ ቀረጻ ሥራ',
     'Event coverage': 'የዝግጅት ሽፋን',
     'Social campaigns': 'የማህበራዊ ሚዲያ ዘመቻዎች',
-    'Portraits, lifestyle and product imagery with a distinct point of view.':
-      'ልዩ እይታ ያላቸው የቁም ምስሎች፣ የአኗኗር ዘይቤ ፎቶዎች እና የምርት ምስሎች።',
-    'Cinematic films, event coverage and promotional stories built to connect.':
-      'ከተመልካች ጋር የሚያገናኙ ሲኒማዊ ፊልሞች፣ የዝግጅት ቀረጻዎችና የማስተዋወቂያ ታሪኮች።',
-    'Platform-native TikToks, Reels and Shorts that feel worth watching.':
-      'በTikTok፣ Reels እና Shorts ላይ የሚስማሙና ለመመልከት የሚያስደስቱ አጭር ቪዲዮዎች።',
-    'Thoughtful editing, sound design and color that bring every story together.':
-      'እያንዳንዱን ታሪክ የሚያገናኝ ጥንቃቄ የተሞላበት ኤዲቲንግ፣ የድምፅ ንድፍ እና የቀለም ማስተካከያ።',
-    'The atmosphere, the details and the moments you didn’t see happen.':
-      'የቦታውን ድባብ፣ ዝርዝሮቹን እና ያላዩዋቸውን ውድ አፍታዎች እንይዛለን።',
-    'A consistent stream of visual content for brands ready to show up.':
-      'በሚዲያ ላይ በቋሚነት ለሚታዩ ብራንዶች የሚሆን ተከታታይ ምስላዊ ይዘት።',
+    'I create portraits, lifestyle, and product photographs with a considered visual style.':
+      'ቁም ምስሎችን፣ የአኗኗር ዘይቤ ፎቶዎችን እና የምርት ፎቶዎችን በተመረጠ ምስላዊ ዘይቤ እፈጥራለሁ።',
+    'I make cinematic films, cover events, and create promotional videos shaped around a clear story.':
+      'ግልጽ ታሪክ ያላቸው ሲኒማዊ ፊልሞችን እሠራለሁ፣ ዝግጅቶችን እቀርጻለሁ፣ የማስተዋወቂያ ቪዲዮዎችንም እፈጥራለሁ።',
+    'I create short videos for TikTok, Reels, and Shorts, tailored to each platform.':
+      'ለእያንዳንዱ መድረክ የሚስማሙ ለTikTok፣ Reels እና Shorts አጭር ቪዲዮዎችን እፈጥራለሁ።',
+    'I edit footage, shape sound, and grade color to bring each project together.':
+      'እያንዳንዱን ፕሮጀክት ለማሟላት ቀረጻዎችን አስተካክላለሁ፣ ድምፁን አዘጋጃለሁ፣ ቀለሙንም አስተካክላለሁ።',
+    'I photograph and film the atmosphere, details, and candid moments of your event.':
+      'የዝግጅትዎን ድባብ፣ ዝርዝሮች እና በተፈጥሮ የሚከሰቱ አፍታዎችን በፎቶና በፊልም እይዛለሁ።',
+    'I create coordinated visual assets for your brand’s social campaigns.':
+      'ለብራንድዎ የማህበራዊ ሚዲያ ዘመቻዎች የተቀናጁ ምስላዊ ይዘቶችን እፈጥራለሁ።',
     'Ask about Photography': 'ስለ ፎቶግራፊ ይጠይቁ',
     'Ask about Filmmaking': 'ስለ ፊልም ሥራ ይጠይቁ',
     'Ask about Short-form content': 'ስለ አጭር ቪዲዮ ይዘት ይጠይቁ',
@@ -217,22 +217,25 @@ export const translations = {
     'need to': 'በእንቅስቃሴ',
     'move.': 'መነገር ይፈልጋሉ።',
     'Follow SHILO Production for creative videos, cinematic moments and behind-the-scenes content.':
-      'ለፈጠራ ቪዲዮዎች፣ ሲኒማዊ አፍታዎች እና ከጀርባ ትዕይንቶች SHILO Productionን ይከተሉ።',
-    'Find us on TikTok': 'በTikTok ይከተሉን',
+      'የፈጠራ ቪዲዮዎቼን፣ ሲኒማዊ አፍታዎችን እና ከጀርባ የሚታዩ ትዕይንቶችን በSHILO Production ይከታተሉ።',
+    'I share creative videos, cinematic moments, and behind-the-scenes content.':
+      'የፈጠራ ቪዲዮዎቼን፣ ሲኒማዊ አፍታዎችን እና ከጀርባ የሚታዩ ትዕይንቶችን አጋራለሁ።',
+    'Find my videos on TikTok': 'በTikTok የቪዲዮዎቼን ይመልከቱ',
+    'My videos on TikTok': 'በTikTok ያሉ ቪዲዮዎቼ',
     'SHILO PRODUCTION · MOTION PICTURE': 'SHILO PRODUCTION · ሲኒማዊ ሥራ',
     'Creative stories,': 'የፈጠራ ታሪኮች፣',
     'in motion.': 'በእንቅስቃሴ።',
-    'Follow us for creative videos, cinematic moments, and behind-the-scenes content.':
-      'ለፈጠራ ቪዲዮዎች፣ ሲኒማዊ አፍታዎች እና ከጀርባ ትዕይንቶች ይከተሉን።',
+    'Follow my work for creative videos, cinematic moments, and behind-the-scenes content.':
+      'የፈጠራ ቪዲዮዎቼን፣ ሲኒማዊ አፍታዎችን እና ከጀርባ የሚታዩ ትዕይንቶችን ይከታተሉ።',
     '@SHILOPRODUCTION': '@SHILOPRODUCTION',
     '@shiloproduction': '@shiloproduction',
     'Watch Videos on TikTok': 'ቪዲዮዎችን በTikTok ይመልከቱ',
     'Follow on TikTok': 'በTikTok ይከተሉ',
-    'Stay connected': 'ከእኛ ጋር ይገናኙ',
+    'Stay connected': 'ከእኔ ጋር ይገናኙ',
     'SHILO Production': 'SHILO Production',
     SOCIAL: 'ማህበራዊ ሚዲያ',
-    'Follow SHILO Production across our official social media profiles.':
-      'በSHILO Production ኦፊሴላዊ የማህበራዊ ሚዲያ ገጾች ላይ ይከተሉን።',
+    'Follow my creative work on the official SHILO Production social profiles.':
+      'በSHILO Production ኦፊሴላዊ የማህበራዊ ሚዲያ ገጾች የፈጠራ ሥራዬን ይከታተሉ።',
     'Open SHILO Production on Facebook': 'የSHILO Productionን Facebook ገጽ ይክፈቱ',
     'Open SHILO Production on Instagram':
       'የSHILO Productionን Instagram ገጽ ይክፈቱ',
@@ -249,7 +252,7 @@ export const translations = {
     Facebook: 'Facebook',
     Instagram: 'Instagram',
     TikTok: 'TikTok',
-    'How we’ll work': 'እንዴት እንደምንሠራ',
+    'How I’ll work': 'ከእኔ ጋር የሚሆነው የሥራ ሂደት',
     'Good work starts': 'ጥሩ ሥራ ይጀምራል',
     'with a conversation.': 'በውይይት።',
     '04 — THE PROCESS': '04 — የሥራ ሂደት',
@@ -257,8 +260,8 @@ export const translations = {
     'First, I want to hear what matters to you and what you want people to feel.':
       'በመጀመሪያ፣ ለእርስዎ አስፈላጊ የሆነውንና ተመልካቾች ምን እንዲሰማቸው እንደሚፈልጉ ማወቅ እፈልጋለሁ።',
     'Find the story': 'ታሪኩን ማግኘት',
-    'Together we shape a clear idea, a simple plan and the details that make it yours.':
-      'አብረን ግልጽ ሐሳብ፣ ቀላል ዕቅድ እና ሥራውን የእርስዎ የሚያደርጉ ዝርዝሮችን እናዘጋጃለን።',
+    'I’ll shape a clear idea, a simple plan, and the details that make the work yours.':
+      'ከእርስዎ ጋር ግልጽ ሐሳብ፣ ቀላል ዕቅድ እና ሥራውን የእርስዎ የሚያደርጉ ዝርዝሮችን አዘጋጃለሁ።',
     'Make the work': 'ሥራውን መፍጠር',
     'On the day, I’ll make space for the real moments while keeping the vision in focus.':
       'በቀረጻው ቀን፣ ዋናውን ራዕይ በመጠበቅ እውነተኛ አፍታዎች በተፈጥሮ እንዲከሰቱ እፈቅዳለሁ።',
@@ -274,7 +277,7 @@ export const translations = {
     'Have a story': 'ለመተረክ ያሰቡት',
     'mind?': 'ታሪክ አለ?',
     'Tell me a little about it. Big plans, half-formed ideas and “what ifs” are all welcome here.':
-      'ስለ ሐሳብዎ ጥቂት ይንገሩን። ትልቅ ዕቅድ፣ ገና ያልጠራ ሐሳብ ወይም “ቢሆንስ?” የሚል ጥያቄ ሁሉ በደስታ እንቀበላለን።',
+      'ስለ ሐሳብዎ ጥቂት ይንገሩኝ። ትልቅ ዕቅድ፣ ገና ያልጠራ ሐሳብ ወይም “ቢሆንስ?” የሚል ጥያቄ ሁሉን በደስታ እቀበላለሁ።',
     'Send a note': 'መልዕክት ይላኩ',
     '01 — 05': '01 — 05',
     '01 — 06': '01 — 06',
@@ -295,8 +298,8 @@ export const translations = {
       'ካልተከፈተ፣ በቀጥታ ወደዚያ አድራሻ ይጻፉ።',
     'If the email draft does not open, write directly to that address.':
       'የኢሜይል ረቂቁ ካልተከፈተ፣ በቀጥታ ወደዚያ አድራሻ ይጻፉ።',
-    'Capturing moments, creating memories,': 'አፍታዎችን እንይዛለን፣ ትዝታዎችን እንፈጥራለን፣',
-    'and telling stories through visuals.': 'በምስሎችም ታሪኮችን እንነግራለን።',
+    'Capturing moments, creating memories,': 'አፍታዎችን እይዛለሁ፣ ትዝታዎችን እፈጥራለሁ፣',
+    'and telling stories through visuals.': 'በምስሎችም ታሪኮችን እተርካለሁ።',
     'BACK TO THE TOP': 'ወደ ላይ ይመለሱ',
     'MADE WITH INTENTION.': 'በዓላማ የተሠራ።',
     'ADDIS ABABA · ETHIOPIA': 'አዲስ አበባ · ኢትዮጵያ',

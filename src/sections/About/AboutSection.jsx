@@ -32,13 +32,13 @@ export default function AboutSection() {
             height="1280"
           />
           <span className="photo-stamp">
-            ALWAYS
+            {t('ALWAYS')}
             <br />
-            LOOKING
+            {t('LOOKING')}
             <br />
-            CLOSER <i>✳</i>
+            {t('CLOSER')} <i>✳</i>
           </span>
-          <span className="photo-label">THE PERSON BEHIND THE LENS</span>
+          <span className="photo-label">{t('THE PERSON BEHIND THE LENS')}</span>
           <a
             className="about-instagram"
             data-platform="instagram"
@@ -58,24 +58,24 @@ export default function AboutSection() {
       </Reveal>
       <div className="about-copy">
         <Reveal className="about-reveal" delay={0.05}>
-          <span className="eyebrow">{t('01 — THE STUDIO')}</span>
-          <h2 id="about-heading">{t('A LITTLE ABOUT THE STUDIO')}</h2>
+          <span className="eyebrow">{t('01 — ABOUT ME')}</span>
+          <h2 id="about-heading">{t('A LITTLE ABOUT ME')}</h2>
         </Reveal>
         <Reveal className="about-reveal" delay={0.12}>
           <p className="about-motto">
             <strong>{t('Curiosity first.')}</strong> {t('Camera second.')}
           </p>
           <p className="lead">
-            I believe the best images don’t just show you something. They make
-            you feel something.
+            {t(
+              'I believe the best images do more than show you something; they help you feel it.',
+            )}
           </p>
         </Reveal>
         <Reveal className="about-reveal" delay={0.19}>
           <p className="body-copy">
-            From the quiet in-between moments to the energy of a packed dance
-            floor, I make photographs and films that feel honest, considered and
-            unmistakably human. Every project starts with listening, then
-            finding the light in the story only you can tell.
+            {t(
+              'Based in Addis Ababa, Ethiopia, I create photography, films, and social media content. I begin every project by listening to your ideas and understanding your story. Creativity, attention to detail, and respect for the people in front of my camera guide my work. My goal is to create meaningful visuals that capture genuine moments and tell stories with authenticity.',
+            )}
           </p>
         </Reveal>
         <Reveal className="about-reveal" delay={0.26}>

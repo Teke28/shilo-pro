@@ -241,8 +241,7 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                 }
                 side="02 — PORTFOLIO"
               >
-                A collection of people, places and little moments captured by
-                SHILO Production.
+                {t('I capture people, places, and little moments in my work.')}
               </SectionIntro>
             </Reveal>
             <div
@@ -306,7 +305,7 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                         p.width,
                         '(max-width: 650px) 46vw, (max-width: 900px) 29vw, (max-width: 1100px) 30vw, (max-width: 1500px) 22vw, 18vw',
                       )}
-                      alt={`${t(p.title)} — ${t(p.isSample ? 'Sample — replace with SHILO work' : p.note)}`}
+                      alt={`${t(p.title)} — ${t(p.isSample ? 'Sample work' : p.note)}`}
                       loading="lazy"
                       decoding="async"
                       width={p.width}
@@ -322,9 +321,7 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                             : 'project-meta-label'
                         }
                       >
-                        {p.isSample
-                          ? t('Sample — replace with SHILO work')
-                          : t(p.note)}
+                        {p.isSample ? t('Sample work') : t(p.note)}
                       </span>
                       <ArrowUpRight size={17} />
                     </span>
@@ -353,8 +350,9 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                   need to <em>move.</em>
                 </h2>
                 <p>
-                  Follow SHILO Production for creative videos, cinematic moments
-                  and behind-the-scenes content.
+                  {t(
+                    'I share creative videos, cinematic moments, and behind-the-scenes content.',
+                  )}
                 </p>
                 <a
                   className="button button-outline"
@@ -362,7 +360,7 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Find us on TikTok <ArrowUpRight size={16} />
+                  Find my videos on TikTok <ArrowUpRight size={16} />
                 </a>
               </Reveal>
             </div>
@@ -384,9 +382,7 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                 }
                 side="@shiloproduction"
               >
-                {t(
-                  'Four verified SHILO Production posts, ready to watch on TikTok.',
-                )}
+                {t('Watch selected SHILO Production videos on TikTok.')}
               </SectionIntro>
             </Reveal>
             <div className="vlog-grid">
@@ -432,7 +428,7 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
           <section className="tiktok-profile section-pad" id="tiktok">
             <Reveal>
               <SectionIntro
-                kicker="Find us on TikTok"
+                kicker={t('My videos on TikTok')}
                 title={
                   <>
                     Creative stories,
@@ -443,7 +439,7 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                 side="@SHILOPRODUCTION"
               >
                 {t(
-                  'Follow us for creative videos, cinematic moments, and behind-the-scenes content.',
+                  'Follow my work for creative videos, cinematic moments, and behind-the-scenes content.',
                 )}
               </SectionIntro>
             </Reveal>
@@ -492,7 +488,7 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                 </a>
                 <p>
                   {t(
-                    'Follow us for creative videos, cinematic moments, and behind-the-scenes content.',
+                    'Follow my work for creative videos, cinematic moments, and behind-the-scenes content.',
                   )}
                 </p>
                 <div className="tiktok-actions">
@@ -521,7 +517,7 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
           <section className="process section-pad">
             <Reveal>
               <SectionIntro
-                kicker="How we’ll work"
+                kicker={t('How I’ll work')}
                 title={
                   <>
                     Good work starts
@@ -542,7 +538,7 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                 [
                   '02',
                   'Find the story',
-                  'Together we shape a clear idea, a simple plan and the details that make it yours.',
+                  'I’ll shape a clear idea, a simple plan, and the details that make the work yours.',
                 ],
                 [
                   '03',
@@ -795,7 +791,7 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                       'Your email app should open with an email draft addressed to',
                     )}{' '}
                     <a href={`mailto:${creator.email}`}>{creator.email}</a>.{' '}
-                    {t('If it does not open, email us directly at')}{' '}
+                    {t('If it does not open, email me directly at')}{' '}
                     <a href={`mailto:${creator.email}`}>{creator.email}</a>.
                   </p>
                 )}
@@ -876,16 +872,14 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                     selected.width,
                     '(max-width: 650px) 90vw, min(78vw, 1000px)',
                   )}
-                  alt={`${t(selected.title)} — ${t(selected.isSample ? 'Sample — replace with SHILO work' : selected.note)}`}
+                  alt={`${t(selected.title)} — ${t(selected.isSample ? 'Sample work' : selected.note)}`}
                   decoding="async"
                   width={selected.width}
                   height={selected.height}
                 />
                 <div>
                   <span>
-                    {selected.isSample
-                      ? t('Sample — replace with SHILO work')
-                      : t(selected.note)}
+                    {selected.isSample ? t('Sample work') : t(selected.note)}
                   </span>
                   <h3>{t(selected.title)}</h3>
                 </div>

@@ -1,11 +1,12 @@
 export const creator = {
   name: 'SHILO Production',
   brand: 'SHILO Production',
-  tagline: 'Capturing Moments, Creating Stories.',
+  tagline: 'I capture moments. I tell stories.',
   title:
     'Photography · Videography · Cinematography · TikTok Content · Events · Editing',
-  bio: 'SHILO Production creates thoughtful photographs and cinematic films, capturing honest moments and telling stories with care.',
-  heroDescription: 'Photography, film, and creative content made with care.',
+  bio: 'I create photography, films, and social content with care, capturing genuine moments and telling each story with honesty.',
+  heroDescription:
+    'I create photography, films, and social media content around your story.',
   profileImage: '/images/photo2.jpg',
   phone: '+251994326761',
   whatsapp: '',

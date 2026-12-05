@@ -12,7 +12,9 @@ export default function HeroSection({ portfolioWorkCount }) {
       <div className="hero-content">
         <div className="hero-overline">
           <span className="pulse" /> SHILO PRODUCTION{' '}
-          <span className="hero-place">BASED IN ADDIS ABABA, ETHIOPIA</span>
+          <span className="hero-place">
+            {t('BASED IN ADDIS ABABA, ETHIOPIA')}
+          </span>
         </div>
         <h1>
           {language === 'am' ? (
@@ -29,10 +31,10 @@ export default function HeroSection({ portfolioWorkCount }) {
         </p>
         <div className="hero-actions">
           <a href="#work" className="button button-gold">
-            {t('Explore our work')} <ArrowRight size={16} />
+            {t('Explore my work')} <ArrowRight size={16} />
           </a>
           <a href="#about" className="text-link">
-            {t('About the studio')} <ArrowDown size={15} />
+            {t('About me')} <ArrowDown size={15} />
           </a>
         </div>
         <div className="hero-proof" aria-label={t('Portfolio overview')}>
@@ -45,11 +47,11 @@ export default function HeroSection({ portfolioWorkCount }) {
           <span>
             {t('SCROLL TO EXPLORE')} <ArrowDown size={13} />
           </span>
-          <span>PHOTO · FILM · DIGITAL</span>
+          <span>{t('PHOTO · FILM · DIGITAL')}</span>
         </div>
       </div>
       <div className="hero-caption">
-        <span>SHILO PRODUCTION</span> CAPTURING MOMENTS · CREATING STORIES
+        <span>SHILO PRODUCTION</span> {t('I CAPTURE MOMENTS · I TELL STORIES')}
       </div>
     </section>
   );

@@ -62,7 +62,7 @@ export default function SiteHeader() {
           <span className="brand-mark">SP</span>
           <span>
             {creator.brand}
-            <small>CAPTURING MOMENTS · CREATING STORIES</small>
+            <small>{t('I CAPTURE MOMENTS · I TELL STORIES')}</small>
           </span>
         </a>
         <button

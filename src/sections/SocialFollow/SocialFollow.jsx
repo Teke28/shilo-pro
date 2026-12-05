@@ -24,7 +24,9 @@ export default function SocialFollow() {
             }
             side="SOCIAL"
           >
-            Follow SHILO Production across our official social media profiles.
+            {t(
+              'Follow my creative work on the official SHILO Production social profiles.',
+            )}
           </SectionIntro>
         </Reveal>
         <div className="social-cards">
