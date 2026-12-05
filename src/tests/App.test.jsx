@@ -1,4 +1,10 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
@@ -60,16 +66,19 @@ describe('SHILO Production homepage', () => {
     await user.tab();
     expect(document.activeElement).toBe(screen.getByLabelText('Email address'));
 
-    await user.type(screen.getByLabelText('Your name'), 'Aster Bekele');
-    await user.type(screen.getByLabelText('Email address'), 'not-an-email');
+    fireEvent.change(screen.getByLabelText('Your name'), {
+      target: { value: 'Aster Bekele' },
+    });
+    fireEvent.change(screen.getByLabelText('Email address'), {
+      target: { value: 'not-an-email' },
+    });
     await user.selectOptions(
       screen.getByLabelText('What are you dreaming up?'),
       'Photography',
     );
-    await user.type(
-      screen.getByLabelText('A few more details'),
-      'Portrait session',
-    );
+    fireEvent.change(screen.getByLabelText('A few more details'), {
+      target: { value: 'Portrait session' },
+    });
     await user.click(
       within(form).getByRole('button', { name: 'Open email draft' }),
     );
@@ -159,20 +168,22 @@ describe('SHILO Production homepage', () => {
     const user = userEvent.setup();
     const openEmailDraft = vi.fn();
     renderApp({ openEmailDraft });
-    await user.type(screen.getByLabelText('Your name'), 'Aster Bekele');
-    await user.type(
-      screen.getByLabelText('Email address'),
-      'aster@example.com',
-    );
+    fireEvent.change(screen.getByLabelText('Your name'), {
+      target: { value: 'Aster Bekele' },
+    });
+    fireEvent.change(screen.getByLabelText('Email address'), {
+      target: { value: 'aster@example.com' },
+    });
     await user.selectOptions(
       screen.getByLabelText('What are you dreaming up?'),
       'Photography',
     );
-    await user.type(screen.getByLabelText('Subject'), 'Portrait enquiry');
-    await user.type(
-      screen.getByLabelText('A few more details'),
-      'Portrait session on Saturday',
-    );
+    fireEvent.change(screen.getByLabelText('Subject'), {
+      target: { value: 'Portrait enquiry' },
+    });
+    fireEvent.change(screen.getByLabelText('A few more details'), {
+      target: { value: 'Portrait session on Saturday' },
+    });
     await user.click(screen.getByRole('button', { name: 'Open email draft' }));
 
     expect(await screen.findByRole('status')).toBeTruthy();
@@ -194,8 +205,9 @@ describe('SHILO Production homepage', () => {
     ).toBeTruthy();
 
     const subject = screen.getByLabelText('Subject');
-    await user.clear(subject);
-    await user.type(subject, 'Updated portrait enquiry');
+    fireEvent.change(subject, {
+      target: { value: 'Updated portrait enquiry' },
+    });
     await user.click(screen.getByRole('button', { name: 'Open email draft' }));
     expect(await screen.findByRole('status')).toBeTruthy();
     expect(openEmailDraft).toHaveBeenCalledTimes(2);
@@ -226,14 +238,22 @@ describe('SHILO Production homepage', () => {
     expect(screen.getByText('እባክዎ ርዕስ ያስገቡ።')).toBeTruthy();
     expect(screen.getByText('እባክዎ ጥቂት ዝርዝሮች ያክሉ።')).toBeTruthy();
 
-    await user.type(screen.getByLabelText('ስምዎ'), 'Aster Bekele');
-    await user.type(screen.getByLabelText('የኢሜይል አድራሻ'), 'not-an-email');
+    fireEvent.change(screen.getByLabelText('ስምዎ'), {
+      target: { value: 'Aster Bekele' },
+    });
+    fireEvent.change(screen.getByLabelText('የኢሜይል አድራሻ'), {
+      target: { value: 'not-an-email' },
+    });
     await user.selectOptions(
       screen.getByLabelText('ምን ዓይነት ፕሮጀክት አስበዋል?'),
       'ፎቶግራፊ',
     );
-    await user.type(screen.getByLabelText('ርዕስ'), 'Portrait enquiry');
-    await user.type(screen.getByLabelText('ተጨማሪ ዝርዝሮች'), 'Portrait session');
+    fireEvent.change(screen.getByLabelText('ርዕስ'), {
+      target: { value: 'Portrait enquiry' },
+    });
+    fireEvent.change(screen.getByLabelText('ተጨማሪ ዝርዝሮች'), {
+      target: { value: 'Portrait session' },
+    });
     await user.click(
       within(form).getByRole('button', {
         name: 'የኢሜይል ረቂቅ ይክፈቱ',
@@ -242,8 +262,9 @@ describe('SHILO Production homepage', () => {
     expect(await screen.findByText('እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ።')).toBeTruthy();
 
     const email = screen.getByLabelText('የኢሜይል አድራሻ');
-    await user.clear(email);
-    await user.type(email, 'aster@example.com');
+    fireEvent.change(email, {
+      target: { value: 'aster@example.com' },
+    });
     await user.click(
       within(form).getByRole('button', {
         name: 'የኢሜይል ረቂቅ ይክፈቱ',
