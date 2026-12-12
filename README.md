@@ -1,8 +1,8 @@
 # SHILO Production
 
 SHILO Production is a bilingual (English and Amharic) React portfolio for a
-photography and video production studio based in Addis Ababa, Ethiopia. The
-site presents services, portfolio work, TikTok video links, social profiles,
+personal photography and filmmaking brand. The site presents services,
+portfolio work, TikTok video links, social profiles,
 and contact information. Its contact form validates and encodes an email draft
 for the visitor's email application; it does not submit information to a
 server.

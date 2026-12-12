@@ -30,15 +30,14 @@ export function LanguageProvider({ children }) {
     const metadata =
       language === 'am'
         ? {
-            title: 'SHILO Production — በአዲስ አበባ የፎቶግራፍ አንሺና የፊልም ፈጣሪ',
+            title: 'SHILO Production — የፎቶግራፍ አንሺና የፊልም ፈጣሪ',
             description:
-              'እኔ በአዲስ አበባ፣ ኢትዮጵያ የምኖር የፎቶግራፍና የፊልም ፈጣሪ ነኝ። እውነተኛ አፍታዎችን ለመያዝና ታሪኮችን በጥንቃቄ ለመተረክ ፎቶዎችን፣ ፊልሞችን እና የማህበራዊ ሚዲያ ይዘትን እፈጥራለሁ።',
+              'እውነተኛ አፍታዎችን ለመያዝና ታሪኮችን በጥንቃቄ ለመተረክ ፎቶግራፍ፣ ፊልሞች እና የማህበራዊ ሚዲያ ይዘት እፈጥራለሁ።',
           }
         : {
-            title:
-              'SHILO Production — Photographer & Filmmaker in Addis Ababa, Ethiopia',
+            title: 'SHILO Production — Photographer & Filmmaker',
             description:
-              'I am a photographer and filmmaker based in Addis Ababa, Ethiopia. I create photography, films, and social media content that capture genuine moments and tell stories with care.',
+              'I create photography, films, and social media content that capture genuine moments and tell stories with care.',
           };
     document.title = metadata.title;
     document

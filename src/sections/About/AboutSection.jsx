@@ -19,17 +19,17 @@ export default function AboutSection() {
         <div className="about-photo-wrap">
           <img
             className="about-photo"
-            src={creator.profileImage}
+            src={creator.aboutImage}
             {...responsivePhoto(
-              creator.profileImage,
-              852,
+              creator.aboutImage,
+              3024,
               '(max-width: 650px) 76vw, (max-width: 900px) 44vw, 34vw',
             )}
             alt={t('Portrait of the SHILO Production creator')}
             loading="lazy"
             decoding="async"
-            width="852"
-            height="1280"
+            width="3024"
+            height="4032"
           />
           <span className="photo-stamp">
             {t('ALWAYS')}
@@ -74,7 +74,7 @@ export default function AboutSection() {
         <Reveal className="about-reveal" delay={0.19}>
           <p className="body-copy">
             {t(
-              'Based in Addis Ababa, Ethiopia, I create photography, films, and social media content. I begin every project by listening to your ideas and understanding your story. Creativity, attention to detail, and respect for the people in front of my camera guide my work. My goal is to create meaningful visuals that capture genuine moments and tell stories with authenticity.',
+              'I create photography, films, and social media content. I begin every project by listening to your ideas and understanding your story. Creativity, attention to detail, and respect for the people in front of my camera guide my work. My goal is to create meaningful visuals that capture genuine moments and tell stories with authenticity.',
             )}
           </p>
         </Reveal>

@@ -11,10 +11,7 @@ export default function HeroSection({ portfolioWorkCount }) {
       <div className="hero-shade" />
       <div className="hero-content">
         <div className="hero-overline">
-          <span className="pulse" /> SHILO PRODUCTION{' '}
-          <span className="hero-place">
-            {t('BASED IN ADDIS ABABA, ETHIOPIA')}
-          </span>
+          <span className="pulse" /> SHILO PRODUCTION
         </div>
         <h1>
           {language === 'am' ? (

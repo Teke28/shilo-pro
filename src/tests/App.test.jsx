@@ -96,6 +96,7 @@ describe('SHILO Production homepage', () => {
         name: '  Aster Bekele  ',
         email: '  aster@example.com  ',
         phone: '  +251 900 000 000  ',
+        location: '  Addis Ababa, Ethiopia  ',
         service: 'Photography',
         subject: ' Evening portrait ',
         details: '  Portraits & prints — a “special” day  ',
@@ -108,6 +109,7 @@ describe('SHILO Production homepage', () => {
       name: 'Aster Bekele',
       email: 'aster@example.com',
       phone: '+251 900 000 000',
+      location: 'Addis Ababa, Ethiopia',
       service: 'Photography',
       subject: 'Evening portrait',
       details: 'Portraits & prints — a “special” day',
@@ -137,6 +139,14 @@ describe('SHILO Production homepage', () => {
       identity,
     );
     expect(missingSubject.errors.subject).toBe('Please enter a subject.');
+    expect(
+      validateContactForm({ ...values, location: '🌍' }, identity).errors
+        .location,
+    ).toBe('Please enter a valid city and country.');
+    expect(
+      validateContactForm({ ...values, location: 'A'.repeat(101) }, identity)
+        .errors.location,
+    ).toBe('Please enter a valid city and country.');
     const draft = createContactDraftUrl({
       recipient: creator.email,
       values,
@@ -149,6 +159,13 @@ describe('SHILO Production homepage', () => {
     );
     expect(decodeURIComponent(draft)).toContain('Aster Bekele');
     expect(decodeURIComponent(draft)).toContain('aster@example.com');
+    expect(decodeURIComponent(draft)).toContain('Addis Ababa, Ethiopia');
+    const draftWithoutLocation = createContactDraftUrl({
+      recipient: creator.email,
+      values: { ...values, location: '' },
+      t: identity,
+    });
+    expect(decodeURIComponent(draftWithoutLocation)).not.toContain('Location:');
     const longDetails = 'A detailed project brief & schedule.\n'.repeat(80);
     const longValues = validateContactForm(
       {
@@ -175,6 +192,9 @@ describe('SHILO Production homepage', () => {
     fireEvent.change(screen.getByLabelText('Email address'), {
       target: { value: 'aster@example.com' },
     });
+    fireEvent.change(screen.getByLabelText('Your Location'), {
+      target: { value: '  Addis Ababa, Ethiopia  ' },
+    });
     await user.selectOptions(
       screen.getByLabelText('What are you dreaming up?'),
       'Photography',
@@ -197,6 +217,9 @@ describe('SHILO Production homepage', () => {
     expect(firstDraftUrl.searchParams.get('body')).toContain('Aster Bekele');
     expect(firstDraftUrl.searchParams.get('body')).toContain(
       'aster@example.com',
+    );
+    expect(firstDraftUrl.searchParams.get('body')).toContain(
+      'Location: Addis Ababa, Ethiopia',
     );
     expect(firstDraftUrl.searchParams.get('body')).toContain(
       'Portrait session on Saturday',
@@ -335,6 +358,10 @@ describe('SHILO Production homepage', () => {
         path: creator.profileImage,
         width: 852,
       },
+      {
+        path: creator.aboutImage,
+        width: 3024,
+      },
     ];
 
     for (const { path, width } of responsiveImages) {
@@ -405,7 +432,7 @@ describe('SHILO Production homepage', () => {
     });
     renderApp();
     const aboutCopy =
-      'Based in Addis Ababa, Ethiopia, I create photography, films, and social media content. I begin every project by listening to your ideas and understanding your story. Creativity, attention to detail, and respect for the people in front of my camera guide my work. My goal is to create meaningful visuals that capture genuine moments and tell stories with authenticity.';
+      'I create photography, films, and social media content. I begin every project by listening to your ideas and understanding your story. Creativity, attention to detail, and respect for the people in front of my camera guide my work. My goal is to create meaningful visuals that capture genuine moments and tell stories with authenticity.';
     expect(
       screen.getByRole('heading', {
         name: 'A LITTLE ABOUT ME',
@@ -422,12 +449,10 @@ describe('SHILO Production homepage', () => {
     expect(document.querySelector('.footer-slogan').textContent).toBe(
       creator.tagline,
     );
-    expect(document.title).toBe(
-      'SHILO Production — Photographer & Filmmaker in Addis Ababa, Ethiopia',
-    );
+    expect(document.title).toBe('SHILO Production — Photographer & Filmmaker');
     expect(
       document.querySelector('meta[name="description"]').content,
-    ).toContain('photographer and filmmaker based in Addis Ababa, Ethiopia');
+    ).toContain('I create photography, films, and social media content');
     expect(
       document.querySelector('meta[property="og:description"]').content,
     ).toBe(document.querySelector('meta[name="description"]').content);
@@ -444,6 +469,10 @@ describe('SHILO Production homepage', () => {
     expect(screen.getByLabelText('Your name')).toBeTruthy();
     expect(screen.getByLabelText('Email address')).toBeTruthy();
     expect(screen.getByLabelText('Phone number')).toBeTruthy();
+    expect(screen.getByLabelText('Your Location')).toBeTruthy();
+    expect(
+      screen.getByPlaceholderText('Enter your city and country'),
+    ).toBeTruthy();
     expect(screen.getByLabelText('What are you dreaming up?')).toBeTruthy();
     expect(screen.getByLabelText('A few more details')).toBeTruthy();
     expect(
@@ -481,9 +510,9 @@ describe('SHILO Production homepage', () => {
         name: 'ለመተረክ ያሰቡት ታሪክ አለ?',
       }),
     ).toBeTruthy();
-    expect(document.querySelector('.hero-place').textContent.trim()).toBe(
-      translations.am['BASED IN ADDIS ABABA, ETHIOPIA'],
-    );
+    expect(document.querySelector('.hero-place')).toBeNull();
+    expect(screen.getByLabelText('የሚገኙበት ቦታ')).toBeTruthy();
+    expect(screen.getByPlaceholderText('ከተማዎን እና አገርዎን ያስገቡ')).toBeTruthy();
     expect(document.querySelector('.hero-caption').textContent).toContain(
       translations.am['I CAPTURE MOMENTS · I TELL STORIES'],
     );
@@ -497,12 +526,10 @@ describe('SHILO Production homepage', () => {
     expect(document.querySelector('.footer-slogan').textContent).toBe(
       translations.am[creator.tagline],
     );
-    expect(document.title).toBe(
-      'SHILO Production — በአዲስ አበባ የፎቶግራፍ አንሺና የፊልም ፈጣሪ',
-    );
+    expect(document.title).toBe('SHILO Production — የፎቶግራፍ አንሺና የፊልም ፈጣሪ');
     expect(
       document.querySelector('meta[name="description"]').content,
-    ).toContain('አዲስ አበባ፣ ኢትዮጵያ');
+    ).toContain('እውነተኛ አፍታዎችን');
     expect(document.querySelector('meta[property="og:title"]').content).toBe(
       document.title,
     );
@@ -531,8 +558,17 @@ describe('SHILO Production homepage', () => {
     );
     expect(document.querySelector('.about-copy .body-copy').textContent).toBe(
       translations.am[
-        'Based in Addis Ababa, Ethiopia, I create photography, films, and social media content. I begin every project by listening to your ideas and understanding your story. Creativity, attention to detail, and respect for the people in front of my camera guide my work. My goal is to create meaningful visuals that capture genuine moments and tell stories with authenticity.'
+        'I create photography, films, and social media content. I begin every project by listening to your ideas and understanding your story. Creativity, attention to detail, and respect for the people in front of my camera guide my work. My goal is to create meaningful visuals that capture genuine moments and tell stories with authenticity.'
       ],
+    );
+    const aboutPortrait = screen.getByRole('img', {
+      name: 'የSHILO Production ፈጣሪ የቁም ፎቶ',
+    });
+    expect(aboutPortrait.getAttribute('src')).toBe(creator.aboutImage);
+    expect(aboutPortrait.getAttribute('width')).toBe('3024');
+    expect(aboutPortrait.getAttribute('height')).toBe('4032');
+    expect(aboutPortrait.getAttribute('srcSet')).toContain(
+      '/images/optimized/photo20-1600.webp 1600w',
     );
     services.forEach((service, index) => {
       expect(translations.am[service.title]).toBeTruthy();
@@ -576,10 +612,22 @@ describe('SHILO Production homepage', () => {
         name: 'የSHILO Production ፈጣሪ የቁም ፎቶ',
       }),
     ).toBeTruthy();
-    const amharicVlogTitle =
-      document.querySelector('#tiktok-videos h2').textContent;
-    expect(amharicVlogTitle).toContain('ታሪኮች');
-    expect(amharicVlogTitle).toContain('በእንቅስቃሴ');
+    expect(document.querySelector('#tiktok-videos h2').textContent).toBe(
+      translations.am['Latest Work'],
+    );
+    expect(
+      document.querySelector('#tiktok-videos .vlog-heading .eyebrow')
+        .textContent,
+    ).toBe(translations.am['Our Portfolio']);
+    expect(
+      document.querySelector('#tiktok-videos .vlog-heading p').textContent,
+    ).toBe(translations.am['Watch my selected videos on TikTok.']);
+    expect(screen.getAllByText(translations.am['TikTok video'])).toHaveLength(
+      4,
+    );
+    expect(
+      screen.getAllByText(translations.am['Open the original post on TikTok.']),
+    ).toHaveLength(4);
     expect(document.documentElement.lang).toBe('am');
     expect(localStorage.getItem('shilo-production-language')).toBe('am');
     expect(
@@ -695,7 +743,14 @@ describe('SHILO Production homepage', () => {
     const vlogTitle = document
       .querySelector('#tiktok-videos h2')
       .textContent.replace(/\s+/g, '');
-    expect(vlogTitle).toBe('StoriesinMotion');
+    expect(vlogTitle).toBe('LatestWork');
+    expect(
+      document.querySelector('#tiktok-videos .vlog-heading .eyebrow')
+        .textContent,
+    ).toBe('Our Portfolio');
+    expect(
+      document.querySelector('#tiktok-videos .vlog-heading p').textContent,
+    ).toBe('Watch my selected videos on TikTok.');
     const cards = [...document.querySelectorAll('.vlog-card')];
     expect(cards).toHaveLength(4);
 
@@ -704,8 +759,20 @@ describe('SHILO Production homepage', () => {
       expect(card.target).toBe('_blank');
       expect(card.rel).toContain('noopener');
       expect(card.rel).toContain('noreferrer');
-      expect(within(card).getByText('Watch on TikTok')).toBeTruthy();
+      expect(card.getAttribute('aria-label')).toBe(
+        `Watch TikTok video ${String(index + 1).padStart(2, '0')}, opens in a new tab`,
+      );
+      expect(within(card).getByText('TikTok video')).toBeTruthy();
+      expect(
+        within(card).getByText('Open the original post on TikTok.'),
+      ).toBeTruthy();
     });
+
+    expect(translations.am['Our Portfolio']).toBeTruthy();
+    expect(translations.am['Latest Work']).toBeTruthy();
+    expect(translations.am['Watch my selected videos on TikTok.']).toBeTruthy();
+    expect(translations.am['TikTok video']).toBeTruthy();
+    expect(translations.am['Open the original post on TikTok.']).toBeTruthy();
   });
 
   it('filters portfolio projects by category', async () => {

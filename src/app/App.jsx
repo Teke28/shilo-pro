@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  MapPin,
   Phone,
   Play,
   X,
@@ -288,13 +289,25 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                       ? false
                       : {
                           opacity: 0,
+                          y: 14,
                         }
                   }
-                  animate={{
-                    opacity: 1,
+                  whileInView={
+                    reduceMotion
+                      ? undefined
+                      : {
+                          opacity: 1,
+                          y: 0,
+                        }
+                  }
+                  viewport={{
+                    once: true,
+                    amount: 0.12,
                   }}
                   transition={{
-                    duration: reduceMotion ? 0 : 0.35,
+                    duration: reduceMotion ? 0 : 0.45,
+                    delay: reduceMotion ? 0 : Math.min(i * 0.035, 0.14),
+                    ease: [0.2, 0.7, 0.2, 1],
                   }}
                 >
                   <span className="project-image">
@@ -370,20 +383,10 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
           </section>
 
           <section className="tiktok-videos section-pad" id="tiktok-videos">
-            <Reveal>
-              <SectionIntro
-                kicker={t('SHILO PRODUCTION / VLOG')}
-                title={
-                  <>
-                    {t('Stories')}
-                    <br />
-                    <em>{t('in Motion')}</em>
-                  </>
-                }
-                side="@shiloproduction"
-              >
-                {t('Watch selected SHILO Production videos on TikTok.')}
-              </SectionIntro>
+            <Reveal className="vlog-heading">
+              <span className="eyebrow">{t('Our Portfolio')}</span>
+              <h2>{t('Latest Work')}</h2>
+              <p>{t('Watch my selected videos on TikTok.')}</p>
             </Reveal>
             <div className="vlog-grid">
               {publishedVlogs.map((video, index) => (
@@ -393,31 +396,23 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                     href={video.videoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${t('Watch Vlog clip')} ${String(index + 1).padStart(2, '0')}, ${t('opens in a new tab')}`}
+                    aria-label={`${t('Watch TikTok video')} ${String(index + 1).padStart(2, '0')}, ${t('opens in a new tab')}`}
                   >
                     <span className="vlog-poster" aria-hidden="true">
-                      <span className="vlog-poster-top">
+                      <span className="vlog-poster-brand">
                         <span>SHILO PRODUCTION</span>
                         <TikTokIcon size={19} />
                       </span>
-                      <span className="vlog-poster-center">
-                        <span className="vlog-poster-mark">S</span>
+                      <span className="vlog-play">
+                        <Play size={20} fill="currentColor" />
                       </span>
-                      <span className="vlog-poster-bottom">
-                        <span>{t('Original TikTok post')}</span>
-                        <span className="vlog-play">
-                          <Play size={20} fill="currentColor" />
+                      <span className="vlog-card-copy">
+                        <span className="vlog-card-index">
+                          {t('Video')} {String(index + 1).padStart(2, '0')}
                         </span>
+                        <strong>{t('TikTok video')}</strong>
+                        <span>{t('Open the original post on TikTok.')}</span>
                       </span>
-                    </span>
-                    <span className="vlog-card-copy">
-                      <span>
-                        {video.platform} · {t('opens in a new tab')}
-                      </span>
-                      <strong>
-                        {t('Watch on TikTok')}{' '}
-                        <ArrowUpRight size={16} aria-hidden="true" />
-                      </strong>
                     </span>
                   </a>
                 </Reveal>
@@ -551,12 +546,40 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                   'Careful editing, a little color magic and a final delivery that’s ready to share.',
                 ],
               ].map(([n, t, d]) => (
-                <div className="process-step" key={n}>
+                <motion.div
+                  className="process-step"
+                  key={n}
+                  initial={
+                    reduceMotion
+                      ? false
+                      : {
+                          opacity: 0,
+                          y: 12,
+                        }
+                  }
+                  whileInView={
+                    reduceMotion
+                      ? undefined
+                      : {
+                          opacity: 1,
+                          y: 0,
+                        }
+                  }
+                  viewport={{
+                    once: true,
+                    amount: 0.2,
+                  }}
+                  transition={{
+                    duration: reduceMotion ? 0 : 0.45,
+                    delay: reduceMotion ? 0 : Number(n) * 0.035,
+                    ease: [0.2, 0.7, 0.2, 1],
+                  }}
+                >
                   <span>{n}</span>
                   <h3>{t}</h3>
                   <p>{d}</p>
                   <ArrowUpRight size={17} />
-                </div>
+                </motion.div>
               ))}
             </div>
           </section>
@@ -636,7 +659,7 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
               >
                 <div className="form-top">
                   <span className="eyebrow">Send a note</span>
-                  <span>01 — 06</span>
+                  <span>01 — 07</span>
                 </div>
                 <label htmlFor="contact-name">Your name</label>
                 <div className="contact-field">
@@ -694,6 +717,38 @@ function App({ openEmailDraft = openDraftInEmailApp } = {}) {
                     placeholder="+251 …"
                     autoComplete="tel"
                   />
+                </div>
+                <label htmlFor="contact-location">
+                  <MapPin
+                    className="contact-label-icon"
+                    size={15}
+                    aria-hidden="true"
+                  />
+                  Your Location
+                </label>
+                <div className="contact-field">
+                  <input
+                    id="contact-location"
+                    name="location"
+                    placeholder="Enter your city and country"
+                    autoComplete="address-level2"
+                    maxLength={100}
+                    aria-invalid={Boolean(contactErrors.location)}
+                    aria-describedby={
+                      contactErrors.location
+                        ? 'contact-location-error'
+                        : undefined
+                    }
+                  />
+                  {contactErrors.location && (
+                    <span
+                      className="contact-field-error"
+                      id="contact-location-error"
+                      role="alert"
+                    >
+                      {contactErrors.location}
+                    </span>
+                  )}
                 </div>
                 <label htmlFor="contact-service">
                   What are you dreaming up?

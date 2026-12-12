@@ -23,6 +23,10 @@ export const translations = {
     'Name:': 'ስም፦',
     'Email:': 'ኢሜይል፦',
     'Phone:': 'ስልክ፦',
+    'Location:': 'ቦታ፦',
+    'Your Location': 'የሚገኙበት ቦታ',
+    'Enter your city and country': 'ከተማዎን እና አገርዎን ያስገቡ',
+    'Please enter a valid city and country.': 'እባክዎ ትክክለኛ ከተማና አገር ያስገቡ።',
     'Service:': 'አገልግሎት፦',
     'Not provided': 'አልተገለጸም',
     'Portfolio enquiry': 'የፖርትፎሊዮ ጥያቄ',
@@ -45,6 +49,13 @@ export const translations = {
     'Visit TikTok profile': 'የTikTok መገለጫን ይጎብኙ',
     'Watch on TikTok:': 'በTikTok ይመልከቱ፦',
     'SHILO PRODUCTION / VLOG': 'SHILO PRODUCTION / ቭሎግ',
+    'Our Portfolio': 'የእኔ ፖርትፎሊዮ',
+    'Latest Work': 'የቅርብ ጊዜ ሥራዎች',
+    'Watch my selected videos on TikTok.': 'የመረጥኳቸውን ቪዲዮዎች በTikTok ይመልከቱ።',
+    Video: 'ቪዲዮ',
+    'TikTok video': 'የTikTok ቪዲዮ',
+    'Open the original post on TikTok.': 'ዋናውን ልጥፍ በTikTok ይክፈቱ።',
+    'Watch TikTok video': 'የTikTok ቪዲዮን ይመልከቱ',
     Stories: 'ታሪኮች',
     'in Motion': 'በእንቅስቃሴ',
     'Watch selected SHILO Production videos on TikTok.':
@@ -101,7 +112,6 @@ export const translations = {
     'I CAPTURE MOMENTS · I TELL STORIES': 'አፍታዎችን እይዛለሁ · ታሪኮችን እተርካለሁ',
     'I capture people, places, and little moments in my work.':
       'ሰዎችን፣ ቦታዎችን እና ውድ አፍታዎችን በሥራዬ እይዛለሁ።',
-    'BASED IN ADDIS ABABA, ETHIOPIA': 'በአዲስ አበባ፣ ኢትዮጵያ የተመሠረተ',
     'Stories worth': 'ልብን የሚነኩ',
     'feeling.': 'ታሪኮች።',
     'I create photography, films, and social media content around your story.':
@@ -127,8 +137,8 @@ export const translations = {
     'Camera second.': 'ከዚያ ካሜራ።',
     'I believe the best images do more than show you something; they help you feel it.':
       'ምርጥ ምስሎች አንድን ነገር ከማሳየት በላይ ያደርጋሉ፤ ስሜትንም ያስተላልፋሉ።',
-    'Based in Addis Ababa, Ethiopia, I create photography, films, and social media content. I begin every project by listening to your ideas and understanding your story. Creativity, attention to detail, and respect for the people in front of my camera guide my work. My goal is to create meaningful visuals that capture genuine moments and tell stories with authenticity.':
-      'አዲስ አበባ፣ ኢትዮጵያን መሠረት አድርጌ፣ ፎቶግራፍ፣ ፊልሞች እና የማህበራዊ ሚዲያ ይዘት እፈጥራለሁ። በእያንዳንዱ ፕሮጀክት ሐሳብዎን በማዳመጥና ታሪክዎን በመረዳት እጀምራለሁ። ፈጠራ፣ ለዝርዝር ትኩረት መስጠት እና በካሜራዬ ፊት ላሉ ሰዎች አክብሮት ሥራዬን ይመራሉ። ግቤ እውነተኛ አፍታዎችን የሚይዙና ታሪኮችን በቅንነት የሚተርኩ ትርጉም ያላቸው ምስሎችን መፍጠር ነው።',
+    'I create photography, films, and social media content. I begin every project by listening to your ideas and understanding your story. Creativity, attention to detail, and respect for the people in front of my camera guide my work. My goal is to create meaningful visuals that capture genuine moments and tell stories with authenticity.':
+      'ፎቶግራፍ፣ ፊልሞች እና የማህበራዊ ሚዲያ ይዘት እፈጥራለሁ። በእያንዳንዱ ፕሮጀክት ሐሳብዎን በማዳመጥና ታሪክዎን በመረዳት እጀምራለሁ። ፈጠራ፣ ለዝርዝር ትኩረት መስጠት እና በካሜራዬ ፊት ላሉ ሰዎች አክብሮት ሥራዬን ይመራሉ። ግቤ እውነተኛ አፍታዎችን የሚይዙና ታሪኮችን በቅንነት የሚተርኩ ትርጉም ያላቸው ምስሎችን መፍጠር ነው።',
     Cinematography: 'የሲኒማ ቀረጻ',
     'Creative direction': 'የፈጠራ አቅጣጫ',
     'Video editing': 'የቪዲዮ ማስተካከያ',
@@ -302,7 +312,6 @@ export const translations = {
     'and telling stories through visuals.': 'በምስሎችም ታሪኮችን እተርካለሁ።',
     'BACK TO THE TOP': 'ወደ ላይ ይመለሱ',
     'MADE WITH INTENTION.': 'በዓላማ የተሠራ።',
-    'ADDIS ABABA · ETHIOPIA': 'አዲስ አበባ · ኢትዮጵያ',
     'WHATSAPP · ADD NUMBER': 'WhatsApp · ቁጥር ያክሉ',
     WHATSAPP: 'WhatsApp',
     'Close image preview': 'የምስል ቅድመ እይታን ይዝጉ',
