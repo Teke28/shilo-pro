@@ -33,7 +33,7 @@ function renderApp(appProps = {}) {
 }
 
 describe('SHILO Production homepage', () => {
-  it('renders actionable contact information and validates empty and malformed form values', async () => {
+  it('renders actionable contact information and validates an empty form', async () => {
     const user = userEvent.setup();
     renderApp();
 
@@ -74,9 +74,7 @@ describe('SHILO Production homepage', () => {
     );
 
     const form = document.querySelector('.contact-form');
-    await user.click(
-      within(form).getByRole('button', { name: 'Send Message' }),
-    );
+    fireEvent.click(within(form).getByRole('button', { name: 'Send Message' }));
 
     expect(await screen.findByText('Please enter your name.')).toBeTruthy();
     expect(
@@ -85,25 +83,29 @@ describe('SHILO Production homepage', () => {
     expect(document.activeElement).toBe(screen.getByLabelText('Full Name'));
     await user.tab();
     expect(document.activeElement).toBe(screen.getByLabelText('Email address'));
+  });
 
+  it('validates malformed email and location values', async () => {
+    renderApp();
     fireEvent.change(screen.getByLabelText('Full Name'), {
       target: { value: 'Aster Bekele' },
     });
     fireEvent.change(screen.getByLabelText('Email address'), {
       target: { value: 'not-an-email' },
     });
-    await user.selectOptions(
-      screen.getByLabelText('What are you dreaming up?'),
-      'Photography',
-    );
+    fireEvent.change(screen.getByLabelText('What are you dreaming up?'), {
+      target: { value: 'Photography' },
+    });
     fireEvent.change(screen.getByLabelText('Message'), {
       target: { value: 'Portrait session' },
     });
     fireEvent.change(screen.getByLabelText(/Your Location/), {
       target: { value: '🌍' },
     });
-    await user.click(
-      within(form).getByRole('button', { name: 'Send Message' }),
+    fireEvent.click(
+      within(document.querySelector('.contact-form')).getByRole('button', {
+        name: 'Send Message',
+      }),
     );
 
     expect(
@@ -255,7 +257,6 @@ describe('SHILO Production homepage', () => {
   });
 
   it('opens an email draft after a valid contact form interaction', async () => {
-    const user = userEvent.setup();
     const openEmailDraft = vi.fn();
     renderApp({ openEmailDraft });
     fireEvent.change(screen.getByLabelText('Full Name'), {
@@ -267,17 +268,16 @@ describe('SHILO Production homepage', () => {
     fireEvent.change(screen.getByLabelText(/Your Location/), {
       target: { value: '  Addis Ababa, Ethiopia  ' },
     });
-    await user.selectOptions(
-      screen.getByLabelText('What are you dreaming up?'),
-      'Photography',
-    );
+    fireEvent.change(screen.getByLabelText('What are you dreaming up?'), {
+      target: { value: 'Photography' },
+    });
     fireEvent.change(screen.getByLabelText('Subject'), {
       target: { value: 'Portrait enquiry' },
     });
     fireEvent.change(screen.getByLabelText('Message'), {
       target: { value: 'Portrait session on Saturday' },
     });
-    await user.click(screen.getByRole('button', { name: 'Send Message' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send Message' }));
 
     expect(await screen.findByRole('status')).toBeTruthy();
     expect(screen.getByRole('status').textContent).toContain(creator.email);
@@ -311,7 +311,7 @@ describe('SHILO Production homepage', () => {
     expect(screen.getByRole('button', { name: 'Send Message' }).disabled).toBe(
       true,
     );
-    await user.click(screen.getByRole('button', { name: 'Send Message' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send Message' }));
     expect(openEmailDraft).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('button', { name: 'Send Message' })).toBeTruthy();
 
@@ -319,7 +319,7 @@ describe('SHILO Production homepage', () => {
     fireEvent.change(subject, {
       target: { value: 'Updated portrait enquiry' },
     });
-    await user.click(screen.getByRole('button', { name: 'Send Message' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send Message' }));
     expect(await screen.findByRole('status')).toBeTruthy();
     expect(openEmailDraft).toHaveBeenCalledTimes(2);
     expect(
@@ -327,42 +327,59 @@ describe('SHILO Production homepage', () => {
     ).toBe('Updated portrait enquiry');
   });
 
-  it('localizes contact validation messages in Amharic', async () => {
-    const user = userEvent.setup();
+  it('localizes empty contact validation messages in Amharic', async () => {
     const openEmailDraft = vi.fn();
     renderApp({ openEmailDraft });
-    await user.click(
+    fireEvent.click(
       screen.getByRole('button', {
         name: 'Switch to Amharic',
       }),
     );
     const form = document.querySelector('.contact-form');
-    await user.click(
+    fireEvent.click(
       within(form).getByRole('button', {
-        name: 'መልዕክት ይላኩ',
+        name: translations.am['Send Message'],
       }),
     );
 
-    expect(await screen.findByText('እባክዎ ስምዎን ያስገቡ።')).toBeTruthy();
+    expect(
+      await screen.findByText(translations.am['Please enter your name.']),
+    ).toBeTruthy();
     expect(
       screen.getByText(
-        'የኢሜይል መተግበሪያዎ መልዕክትዎን የያዘ ረቂቅ ይከፍታል። እባክዎ ይገምግሙትና ኢሜይሉን ለመላክ Send ን ይጫኑ።',
+        translations.am[
+          'Your email application will open with your message prepared. Review it and press Send to deliver your email.'
+        ],
       ),
     ).toBeTruthy();
-    expect(screen.getByText('እባክዎ የኢሜይል አድራሻዎን ያስገቡ።')).toBeTruthy();
-    expect(screen.getByText('እባክዎ አንድ አገልግሎት ይምረጡ።')).toBeTruthy();
-    expect(screen.getByText('እባክዎ ርዕስ ያስገቡ።')).toBeTruthy();
-    expect(screen.getByText('እባክዎ ጥቂት ዝርዝሮች ያክሉ።')).toBeTruthy();
+    expect(
+      screen.getByText(translations.am['Please enter your email address.']),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(translations.am['Please choose a service.']),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(translations.am['Please enter a subject.']),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(translations.am['Please add a few details.']),
+    ).toBeTruthy();
+  });
 
+  it('localizes invalid contact fields in Amharic', async () => {
+    renderApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to Amharic' }));
     fireEvent.change(screen.getByLabelText('ሙሉ ስም'), {
       target: { value: 'Aster Bekele' },
     });
-    fireEvent.change(screen.getByLabelText('የኢሜይል አድራሻ'), {
+    fireEvent.change(screen.getByLabelText(translations.am['Email address']), {
       target: { value: 'not-an-email' },
     });
-    await user.selectOptions(
-      screen.getByLabelText('ምን ዓይነት ፕሮጀክት አስበዋል?'),
-      'ፎቶግራፊ',
+    fireEvent.change(
+      screen.getByLabelText(translations.am['What are you dreaming up?']),
+      {
+        target: { value: 'ፎቶግራፊ' },
+      },
     );
     fireEvent.change(screen.getByLabelText('ርዕስ'), {
       target: { value: 'Portrait enquiry' },
@@ -370,39 +387,76 @@ describe('SHILO Production homepage', () => {
     fireEvent.change(screen.getByLabelText('መልዕክት'), {
       target: { value: 'Portrait session' },
     });
-    fireEvent.change(screen.getByLabelText(/የሚገኙበት ቦታ/), {
-      target: { value: '🌍' },
-    });
-    await user.click(
-      within(form).getByRole('button', {
-        name: 'መልዕክት ይላኩ',
+    fireEvent.change(
+      screen.getByLabelText(new RegExp(translations.am['Your Location'])),
+      {
+        target: { value: '🌍' },
+      },
+    );
+    fireEvent.click(
+      within(document.querySelector('.contact-form')).getByRole('button', {
+        name: translations.am['Send Message'],
       }),
     );
-    expect(await screen.findByText('እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ።')).toBeTruthy();
-    expect(screen.getByText('እባክዎ ትክክለኛ ከተማና አገር ያስገቡ።')).toBeTruthy();
 
-    const email = screen.getByLabelText('የኢሜይል አድራሻ');
-    fireEvent.change(email, {
+    expect(
+      await screen.findByText(
+        translations.am['Please enter a valid email address.'],
+      ),
+    ).toBeTruthy();
+    expect(
+      screen.getByText(
+        translations.am['Please enter a valid city and country.'],
+      ),
+    ).toBeTruthy();
+  });
+
+  it('prepares a valid contact email with Amharic form labels', async () => {
+    const openEmailDraft = vi.fn();
+    renderApp({ openEmailDraft });
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to Amharic' }));
+    fireEvent.change(screen.getByLabelText('ሙሉ ስም'), {
+      target: { value: 'Aster Bekele' },
+    });
+    fireEvent.change(screen.getByLabelText(translations.am['Email address']), {
       target: { value: 'aster@example.com' },
     });
-    fireEvent.change(screen.getByLabelText(/የሚገኙበት ቦታ/), {
-      target: { value: 'አዲስ አበባ፣ ኢትዮጵያ' },
+    fireEvent.change(
+      screen.getByLabelText(translations.am['What are you dreaming up?']),
+      {
+        target: { value: 'ፎቶግራፊ' },
+      },
+    );
+    fireEvent.change(screen.getByLabelText('ርዕስ'), {
+      target: { value: 'Portrait enquiry' },
     });
-    await user.click(
-      within(form).getByRole('button', {
-        name: 'መልዕክት ይላኩ',
+    fireEvent.change(screen.getByLabelText('መልዕክት'), {
+      target: { value: 'Portrait session' },
+    });
+    fireEvent.change(
+      screen.getByLabelText(new RegExp(translations.am['Your Location'])),
+      {
+        target: { value: 'አዲስ አበባ፣ ኢትዮጵያ' },
+      },
+    );
+    fireEvent.click(
+      within(document.querySelector('.contact-form')).getByRole('button', {
+        name: translations.am['Send Message'],
       }),
     );
+
     const status = await screen.findByRole('status');
     expect(status.textContent).toContain(
-      'የኢሜይል መተግበሪያዎ ለዚህ አድራሻ የተዘጋጀ ረቂቅ መክፈት አለበት፦',
+      translations.am[
+        'Your email app should open with an email draft addressed to'
+      ],
     );
     expect(status.textContent).toContain(creator.email);
     expect(openEmailDraft).toHaveBeenCalledTimes(1);
     const amharicDraft = new URL(openEmailDraft.mock.calls[0][0]);
     expect(amharicDraft.searchParams.get('reply-to')).toBe('aster@example.com');
     expect(amharicDraft.searchParams.get('body')).toContain(
-      'ቦታ፦ አዲስ አበባ፣ ኢትዮጵያ',
+      `${translations.am['Location:']} አዲስ አበባ፣ ኢትዮጵያ`,
     );
   });
 
@@ -430,20 +484,26 @@ describe('SHILO Production homepage', () => {
 
     await user.click(screen.getByRole('button', { name: 'Switch to Amharic' }));
     expect(screen.getByLabelText('ሙሉ ስም').value).toBe('Aster Bekele');
-    expect(screen.getByLabelText('የኢሜይል አድራሻ').value).toBe('aster@example.com');
-    expect(screen.getByLabelText(/የሚገኙበት ቦታ/).value).toBe(
-      'Svalbard & Jan Mayen',
+    expect(screen.getByLabelText(translations.am['Email address']).value).toBe(
+      'aster@example.com',
     );
+    expect(
+      screen.getByLabelText(new RegExp(translations.am['Your Location'])).value,
+    ).toBe('Svalbard & Jan Mayen');
     expect(screen.getByLabelText('ርዕስ').value).toBe('Portrait session');
     expect(screen.getByLabelText('መልዕክት').value).toBe(
       'A multiline\nphoto session request.',
     );
 
     await user.selectOptions(
-      screen.getByLabelText('ምን ዓይነት ፕሮጀክት አስበዋል?'),
+      screen.getByLabelText(translations.am['What are you dreaming up?']),
       'ፎቶግራፊ',
     );
-    await user.click(screen.getByRole('button', { name: 'መልዕክት ይላኩ' }));
+    await user.click(
+      screen.getByRole('button', {
+        name: translations.am['Send Message'],
+      }),
+    );
 
     expect(await screen.findByText(/የኢሜይል መተግበሪያዎን መክፈት አልተቻለም/)).toBeTruthy();
     expect(openEmailDraft).toHaveBeenCalledTimes(1);
@@ -654,12 +714,18 @@ describe('SHILO Production homepage', () => {
     );
     expect(
       screen.getByRole('heading', {
-        name: 'አብረን አንድ ነገር እንፍጠር።',
+        name: translations.am['Let’s Create Something Together.'],
       }),
     ).toBeTruthy();
     expect(document.querySelector('.hero-place')).toBeNull();
-    expect(screen.getByLabelText(/የሚገኙበት ቦታ/)).toBeTruthy();
-    expect(screen.getByPlaceholderText('ከተማዎን እና አገርዎን ያስገቡ')).toBeTruthy();
+    expect(
+      screen.getByLabelText(new RegExp(translations.am['Your Location'])),
+    ).toBeTruthy();
+    expect(
+      screen.getByPlaceholderText(
+        translations.am['Enter your city and country'],
+      ),
+    ).toBeTruthy();
     expect(document.querySelector('.hero-caption').textContent).toContain(
       translations.am['I CAPTURE MOMENTS · I TELL STORIES'],
     );
@@ -709,7 +775,7 @@ describe('SHILO Production homepage', () => {
       ],
     );
     const aboutPortrait = screen.getByRole('img', {
-      name: 'የSHILO Production ፈጣሪ የቁም ፎቶ',
+      name: translations.am['Portrait of the SHILO Production creator'],
     });
     expect(aboutPortrait.getAttribute('src')).toBe(creator.aboutImage);
     expect(aboutPortrait.getAttribute('width')).toBe('3024');
@@ -746,17 +812,17 @@ describe('SHILO Production homepage', () => {
     ).toBeTruthy();
     expect(
       screen.getByRole('button', {
-        name: 'እንቅስቃሴውን ለአፍታ ያቁሙ',
+        name: translations.am['Pause motion'],
       }),
     ).toBeTruthy();
     expect(
       screen.getByRole('button', {
-        name: 'ወደ እንግሊዝኛ ይቀይሩ',
+        name: translations.am['Switch to English'],
       }),
     ).toBeTruthy();
     expect(
       screen.getByRole('img', {
-        name: 'የSHILO Production ፈጣሪ የቁም ፎቶ',
+        name: translations.am['Portrait of the SHILO Production creator'],
       }),
     ).toBeTruthy();
     expect(document.querySelector('#tiktok-videos h2').textContent).toBe(
@@ -779,28 +845,32 @@ describe('SHILO Production homepage', () => {
     expect(localStorage.getItem('shilo-production-language')).toBe('am');
     expect(
       screen.getByRole('link', {
-        name: 'በWhatsApp መልዕክት ይላኩ',
+        name: translations.am['Message on WhatsApp'],
       }),
     ).toBeTruthy();
     expect(
       screen.getAllByRole('link', {
-        name: 'በTelegram የSHILO Production መገለጫን ይክፈቱ',
+        name: translations.am['Open SHILO Production on Telegram'],
       }).length,
     ).toBeGreaterThan(0);
     expect(
       screen.getAllByRole('link', {
-        name: 'ለSHILO Production በWhatsApp መልዕክት ይላኩ',
+        name: translations.am['Message SHILO Production on WhatsApp'],
       }).length,
     ).toBeGreaterThan(0);
     expect(
       screen.getByRole('group', {
-        name: 'ለSHILO Production መልዕክት ይላኩ',
+        name: translations.am['Message SHILO Production'],
       }),
     ).toBeTruthy();
     expect(screen.getByLabelText('ሙሉ ስም')).toBeTruthy();
-    expect(screen.getByLabelText('የኢሜይል አድራሻ')).toBeTruthy();
+    expect(
+      screen.getByLabelText(translations.am['Email address']),
+    ).toBeTruthy();
     expect(screen.getByLabelText('ስልክ ቁጥር')).toBeTruthy();
-    expect(screen.getByLabelText('ምን ዓይነት ፕሮጀክት አስበዋል?')).toBeTruthy();
+    expect(
+      screen.getByLabelText(translations.am['What are you dreaming up?']),
+    ).toBeTruthy();
     expect(screen.getByLabelText('መልዕክት')).toBeTruthy();
     expect(screen.getByLabelText('ርዕስ')).toBeTruthy();
     expect(
@@ -810,7 +880,7 @@ describe('SHILO Production homepage', () => {
     ).toBeTruthy();
     expect(
       screen.getByRole('button', {
-        name: 'ምናሌውን ይክፈቱ',
+        name: translations.am['Open menu'],
       }),
     ).toBeTruthy();
 
@@ -824,31 +894,30 @@ describe('SHILO Production homepage', () => {
   });
 
   it('localizes portfolio filters, lightbox controls, and navigation states', async () => {
-    const user = userEvent.setup();
     renderApp();
-    await user.click(
+    fireEvent.click(
       screen.getByRole('button', {
         name: 'Switch to Amharic',
       }),
     );
 
     const menu = screen.getByRole('button', {
-      name: 'ምናሌውን ይክፈቱ',
+      name: translations.am['Open menu'],
     });
-    await user.click(menu);
+    fireEvent.click(menu);
     expect(menu.getAttribute('aria-expanded')).toBe('true');
     expect(
       screen.getByRole('button', {
-        name: 'ምናሌውን ይዝጉ',
+        name: translations.am['Close menu'],
       }),
     ).toBeTruthy();
-    await user.click(
+    fireEvent.click(
       screen.getByRole('button', {
-        name: 'ምናሌውን ይዝጉ',
+        name: translations.am['Close menu'],
       }),
     );
 
-    await user.click(
+    fireEvent.click(
       screen.getByRole('button', {
         name: /^ዝግጅቶች/,
       }),
@@ -856,16 +925,16 @@ describe('SHILO Production homepage', () => {
     const project = screen.getByRole('button', {
       name: /የማይረሳ ቀን/,
     });
-    await user.click(project);
+    fireEvent.click(project);
     const dialog = screen.getByRole('dialog');
     expect(
       within(dialog).getByRole('button', {
-        name: 'የምስል ቅድመ እይታን ይዝጉ',
+        name: translations.am['Close image preview'],
       }),
     ).toBeTruthy();
     expect(
       within(dialog).getByRole('button', {
-        name: 'ወደ ቀጣዩ ምስል ይሂዱ',
+        name: translations.am['Next image'],
       }),
     ).toBeTruthy();
   });
