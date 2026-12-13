@@ -19,6 +19,7 @@ import { LanguageProvider } from '../i18n/LanguageContext.jsx';
 import { translations } from '../i18n/translations.js';
 import { responsivePhoto } from '../utils/responsivePhoto.js';
 import {
+  contactFieldLimits,
   createContactDraftUrl,
   validateContactForm,
 } from '../utils/contactForm.js';
@@ -39,7 +40,7 @@ describe('SHILO Production homepage', () => {
     expect(
       within(document.querySelector('.contact'))
         .getByRole('link', {
-          name: creator.email,
+          name: `Email: ${creator.email}`,
         })
         .getAttribute('href'),
     ).toBe(`mailto:${creator.email}`);
@@ -51,23 +52,41 @@ describe('SHILO Production homepage', () => {
         .getAttribute('href'),
     ).toBe(`tel:${creator.phone}`);
     expect(
-      screen.getByText(creator.location, { selector: '.contact-location' }),
-    ).toBeTruthy();
+      document.querySelector('.contact-heading').textContent,
+    ).not.toContain(creator.location);
+    expect(screen.getByLabelText('Full Name').maxLength).toBe(
+      contactFieldLimits.name,
+    );
+    expect(screen.getByLabelText('Email address').maxLength).toBe(
+      contactFieldLimits.email,
+    );
+    expect(screen.getByLabelText('Phone number').maxLength).toBe(
+      contactFieldLimits.phone,
+    );
+    expect(screen.getByLabelText(/Your Location/).maxLength).toBe(
+      contactFieldLimits.location,
+    );
+    expect(screen.getByLabelText('Subject').maxLength).toBe(
+      contactFieldLimits.subject,
+    );
+    expect(screen.getByLabelText('Message').maxLength).toBe(
+      contactFieldLimits.details,
+    );
 
     const form = document.querySelector('.contact-form');
     await user.click(
-      within(form).getByRole('button', { name: 'Open email draft' }),
+      within(form).getByRole('button', { name: 'Send Message' }),
     );
 
     expect(await screen.findByText('Please enter your name.')).toBeTruthy();
     expect(
-      screen.getByLabelText('Your name').getAttribute('aria-invalid'),
+      screen.getByLabelText('Full Name').getAttribute('aria-invalid'),
     ).toBe('true');
-    expect(document.activeElement).toBe(screen.getByLabelText('Your name'));
+    expect(document.activeElement).toBe(screen.getByLabelText('Full Name'));
     await user.tab();
     expect(document.activeElement).toBe(screen.getByLabelText('Email address'));
 
-    fireEvent.change(screen.getByLabelText('Your name'), {
+    fireEvent.change(screen.getByLabelText('Full Name'), {
       target: { value: 'Aster Bekele' },
     });
     fireEvent.change(screen.getByLabelText('Email address'), {
@@ -77,15 +96,21 @@ describe('SHILO Production homepage', () => {
       screen.getByLabelText('What are you dreaming up?'),
       'Photography',
     );
-    fireEvent.change(screen.getByLabelText('A few more details'), {
+    fireEvent.change(screen.getByLabelText('Message'), {
       target: { value: 'Portrait session' },
     });
+    fireEvent.change(screen.getByLabelText(/Your Location/), {
+      target: { value: '🌍' },
+    });
     await user.click(
-      within(form).getByRole('button', { name: 'Open email draft' }),
+      within(form).getByRole('button', { name: 'Send Message' }),
     );
 
     expect(
       await screen.findByText('Please enter a valid email address.'),
+    ).toBeTruthy();
+    expect(
+      screen.getByText('Please enter a valid city and country.'),
     ).toBeTruthy();
   });
 
@@ -147,6 +172,44 @@ describe('SHILO Production homepage', () => {
       validateContactForm({ ...values, location: 'A'.repeat(101) }, identity)
         .errors.location,
     ).toBe('Please enter a valid city and country.');
+    expect(
+      validateContactForm(
+        { ...values, location: 'Svalbard & Jan Mayen' },
+        identity,
+      ).errors,
+    ).toEqual({});
+    expect(
+      validateContactForm({ ...values, location: 'አዲስ አበባ፣ ኢትዮጵያ' }, identity)
+        .errors,
+    ).toEqual({});
+    expect(
+      validateContactForm(
+        { ...values, name: 'A'.repeat(contactFieldLimits.name + 1) },
+        identity,
+      ).errors.name,
+    ).toBe('Please enter a shorter, single-line name.');
+    expect(
+      validateContactForm(
+        { ...values, email: `${'a'.repeat(250)}@example.com` },
+        identity,
+      ).errors.email,
+    ).toBe('Please enter a valid email address.');
+    expect(
+      validateContactForm(
+        { ...values, phone: '1'.repeat(contactFieldLimits.phone + 1) },
+        identity,
+      ).errors.phone,
+    ).toBe('Please enter a shorter phone number.');
+    expect(
+      validateContactForm({ ...values, subject: 'Two\nlines' }, identity).errors
+        .subject,
+    ).toBe('Please enter a shorter, single-line subject.');
+    expect(
+      validateContactForm(
+        { ...values, details: 'x'.repeat(contactFieldLimits.details + 1) },
+        identity,
+      ).errors.details,
+    ).toBe('Please enter a shorter message.');
     const draft = createContactDraftUrl({
       recipient: creator.email,
       values,
@@ -154,12 +217,21 @@ describe('SHILO Production homepage', () => {
     });
     expect(draft).toContain(`mailto:${creator.email}?subject=`);
     expect(new URL(draft).searchParams.get('subject')).toBe('Evening portrait');
+    expect(new URL(draft).searchParams.get('reply-to')).toBe(
+      'aster@example.com',
+    );
     expect(decodeURIComponent(draft)).toContain(
+      'Portraits & prints — a “special” day',
+    );
+    expect(new URL(draft).searchParams.get('body')).toContain(
       'Portraits & prints — a “special” day',
     );
     expect(decodeURIComponent(draft)).toContain('Aster Bekele');
     expect(decodeURIComponent(draft)).toContain('aster@example.com');
     expect(decodeURIComponent(draft)).toContain('Addis Ababa, Ethiopia');
+    expect(new URL(draft).searchParams.get('body')).toContain(
+      'Portraits & prints — a “special” day',
+    );
     const draftWithoutLocation = createContactDraftUrl({
       recipient: creator.email,
       values: { ...values, location: '' },
@@ -186,13 +258,13 @@ describe('SHILO Production homepage', () => {
     const user = userEvent.setup();
     const openEmailDraft = vi.fn();
     renderApp({ openEmailDraft });
-    fireEvent.change(screen.getByLabelText('Your name'), {
+    fireEvent.change(screen.getByLabelText('Full Name'), {
       target: { value: 'Aster Bekele' },
     });
     fireEvent.change(screen.getByLabelText('Email address'), {
       target: { value: 'aster@example.com' },
     });
-    fireEvent.change(screen.getByLabelText('Your Location'), {
+    fireEvent.change(screen.getByLabelText(/Your Location/), {
       target: { value: '  Addis Ababa, Ethiopia  ' },
     });
     await user.selectOptions(
@@ -202,13 +274,14 @@ describe('SHILO Production homepage', () => {
     fireEvent.change(screen.getByLabelText('Subject'), {
       target: { value: 'Portrait enquiry' },
     });
-    fireEvent.change(screen.getByLabelText('A few more details'), {
+    fireEvent.change(screen.getByLabelText('Message'), {
       target: { value: 'Portrait session on Saturday' },
     });
-    await user.click(screen.getByRole('button', { name: 'Open email draft' }));
+    await user.click(screen.getByRole('button', { name: 'Send Message' }));
 
     expect(await screen.findByRole('status')).toBeTruthy();
     expect(screen.getByRole('status').textContent).toContain(creator.email);
+    expect(creator.email).toBe('tasfeyetakele@gmail.com');
     expect(openEmailDraft).toHaveBeenCalledTimes(1);
     const firstDraftUrl = new URL(openEmailDraft.mock.calls[0][0]);
     expect(firstDraftUrl.protocol).toBe('mailto:');
@@ -224,15 +297,29 @@ describe('SHILO Production homepage', () => {
     expect(firstDraftUrl.searchParams.get('body')).toContain(
       'Portrait session on Saturday',
     );
-    expect(
-      screen.getByRole('button', { name: 'Open email draft' }),
-    ).toBeTruthy();
+    expect(screen.getByLabelText('Full Name').value).toBe('Aster Bekele');
+    expect(screen.getByLabelText('Email address').value).toBe(
+      'aster@example.com',
+    );
+    expect(screen.getByLabelText(/Your Location/).value).toBe(
+      '  Addis Ababa, Ethiopia  ',
+    );
+    expect(screen.getByLabelText('Subject').value).toBe('Portrait enquiry');
+    expect(screen.getByLabelText('Message').value).toBe(
+      'Portrait session on Saturday',
+    );
+    expect(screen.getByRole('button', { name: 'Send Message' }).disabled).toBe(
+      true,
+    );
+    await user.click(screen.getByRole('button', { name: 'Send Message' }));
+    expect(openEmailDraft).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'Send Message' })).toBeTruthy();
 
     const subject = screen.getByLabelText('Subject');
     fireEvent.change(subject, {
       target: { value: 'Updated portrait enquiry' },
     });
-    await user.click(screen.getByRole('button', { name: 'Open email draft' }));
+    await user.click(screen.getByRole('button', { name: 'Send Message' }));
     expect(await screen.findByRole('status')).toBeTruthy();
     expect(openEmailDraft).toHaveBeenCalledTimes(2);
     expect(
@@ -252,17 +339,22 @@ describe('SHILO Production homepage', () => {
     const form = document.querySelector('.contact-form');
     await user.click(
       within(form).getByRole('button', {
-        name: 'የኢሜይል ረቂቅ ይክፈቱ',
+        name: 'መልዕክት ይላኩ',
       }),
     );
 
     expect(await screen.findByText('እባክዎ ስምዎን ያስገቡ።')).toBeTruthy();
+    expect(
+      screen.getByText(
+        'የኢሜይል መተግበሪያዎ መልዕክትዎን የያዘ ረቂቅ ይከፍታል። እባክዎ ይገምግሙትና ኢሜይሉን ለመላክ Send ን ይጫኑ።',
+      ),
+    ).toBeTruthy();
     expect(screen.getByText('እባክዎ የኢሜይል አድራሻዎን ያስገቡ።')).toBeTruthy();
     expect(screen.getByText('እባክዎ አንድ አገልግሎት ይምረጡ።')).toBeTruthy();
     expect(screen.getByText('እባክዎ ርዕስ ያስገቡ።')).toBeTruthy();
     expect(screen.getByText('እባክዎ ጥቂት ዝርዝሮች ያክሉ።')).toBeTruthy();
 
-    fireEvent.change(screen.getByLabelText('ስምዎ'), {
+    fireEvent.change(screen.getByLabelText('ሙሉ ስም'), {
       target: { value: 'Aster Bekele' },
     });
     fireEvent.change(screen.getByLabelText('የኢሜይል አድራሻ'), {
@@ -275,23 +367,30 @@ describe('SHILO Production homepage', () => {
     fireEvent.change(screen.getByLabelText('ርዕስ'), {
       target: { value: 'Portrait enquiry' },
     });
-    fireEvent.change(screen.getByLabelText('ተጨማሪ ዝርዝሮች'), {
+    fireEvent.change(screen.getByLabelText('መልዕክት'), {
       target: { value: 'Portrait session' },
+    });
+    fireEvent.change(screen.getByLabelText(/የሚገኙበት ቦታ/), {
+      target: { value: '🌍' },
     });
     await user.click(
       within(form).getByRole('button', {
-        name: 'የኢሜይል ረቂቅ ይክፈቱ',
+        name: 'መልዕክት ይላኩ',
       }),
     );
     expect(await screen.findByText('እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ።')).toBeTruthy();
+    expect(screen.getByText('እባክዎ ትክክለኛ ከተማና አገር ያስገቡ።')).toBeTruthy();
 
     const email = screen.getByLabelText('የኢሜይል አድራሻ');
     fireEvent.change(email, {
       target: { value: 'aster@example.com' },
     });
+    fireEvent.change(screen.getByLabelText(/የሚገኙበት ቦታ/), {
+      target: { value: 'አዲስ አበባ፣ ኢትዮጵያ' },
+    });
     await user.click(
       within(form).getByRole('button', {
-        name: 'የኢሜይል ረቂቅ ይክፈቱ',
+        name: 'መልዕክት ይላኩ',
       }),
     );
     const status = await screen.findByRole('status');
@@ -299,6 +398,54 @@ describe('SHILO Production homepage', () => {
       'የኢሜይል መተግበሪያዎ ለዚህ አድራሻ የተዘጋጀ ረቂቅ መክፈት አለበት፦',
     );
     expect(status.textContent).toContain(creator.email);
+    expect(openEmailDraft).toHaveBeenCalledTimes(1);
+    const amharicDraft = new URL(openEmailDraft.mock.calls[0][0]);
+    expect(amharicDraft.searchParams.get('reply-to')).toBe('aster@example.com');
+    expect(amharicDraft.searchParams.get('body')).toContain(
+      'ቦታ፦ አዲስ አበባ፣ ኢትዮጵያ',
+    );
+  });
+
+  it('keeps contact values when switching languages and reports a failed handoff', async () => {
+    const user = userEvent.setup();
+    const openEmailDraft = vi.fn(() => {
+      throw new Error('Email application unavailable');
+    });
+    renderApp({ openEmailDraft });
+    fireEvent.change(screen.getByLabelText('Full Name'), {
+      target: { value: 'Aster Bekele' },
+    });
+    fireEvent.change(screen.getByLabelText('Email address'), {
+      target: { value: 'aster@example.com' },
+    });
+    fireEvent.change(screen.getByLabelText(/Your Location/), {
+      target: { value: 'Svalbard & Jan Mayen' },
+    });
+    fireEvent.change(screen.getByLabelText('Subject'), {
+      target: { value: 'Portrait session' },
+    });
+    fireEvent.change(screen.getByLabelText('Message'), {
+      target: { value: 'A multiline\nphoto session request.' },
+    });
+
+    await user.click(screen.getByRole('button', { name: 'Switch to Amharic' }));
+    expect(screen.getByLabelText('ሙሉ ስም').value).toBe('Aster Bekele');
+    expect(screen.getByLabelText('የኢሜይል አድራሻ').value).toBe('aster@example.com');
+    expect(screen.getByLabelText(/የሚገኙበት ቦታ/).value).toBe(
+      'Svalbard & Jan Mayen',
+    );
+    expect(screen.getByLabelText('ርዕስ').value).toBe('Portrait session');
+    expect(screen.getByLabelText('መልዕክት').value).toBe(
+      'A multiline\nphoto session request.',
+    );
+
+    await user.selectOptions(
+      screen.getByLabelText('ምን ዓይነት ፕሮጀክት አስበዋል?'),
+      'ፎቶግራፊ',
+    );
+    await user.click(screen.getByRole('button', { name: 'መልዕክት ይላኩ' }));
+
+    expect(await screen.findByText(/የኢሜይል መተግበሪያዎን መክፈት አልተቻለም/)).toBeTruthy();
     expect(openEmailDraft).toHaveBeenCalledTimes(1);
   });
 
@@ -466,15 +613,15 @@ describe('SHILO Production homepage', () => {
     expect(document.body.textContent).not.toMatch(
       /\b(we|our|us|company|agency|team)\b/i,
     );
-    expect(screen.getByLabelText('Your name')).toBeTruthy();
+    expect(screen.getByLabelText('Full Name')).toBeTruthy();
     expect(screen.getByLabelText('Email address')).toBeTruthy();
     expect(screen.getByLabelText('Phone number')).toBeTruthy();
-    expect(screen.getByLabelText('Your Location')).toBeTruthy();
+    expect(screen.getByLabelText(/Your Location/)).toBeTruthy();
     expect(
       screen.getByPlaceholderText('Enter your city and country'),
     ).toBeTruthy();
     expect(screen.getByLabelText('What are you dreaming up?')).toBeTruthy();
-    expect(screen.getByLabelText('A few more details')).toBeTruthy();
+    expect(screen.getByLabelText('Message')).toBeTruthy();
     expect(
       screen.getByRole('link', {
         name: 'Message on WhatsApp',
@@ -507,11 +654,11 @@ describe('SHILO Production homepage', () => {
     );
     expect(
       screen.getByRole('heading', {
-        name: 'ለመተረክ ያሰቡት ታሪክ አለ?',
+        name: 'አብረን አንድ ነገር እንፍጠር።',
       }),
     ).toBeTruthy();
     expect(document.querySelector('.hero-place')).toBeNull();
-    expect(screen.getByLabelText('የሚገኙበት ቦታ')).toBeTruthy();
+    expect(screen.getByLabelText(/የሚገኙበት ቦታ/)).toBeTruthy();
     expect(screen.getByPlaceholderText('ከተማዎን እና አገርዎን ያስገቡ')).toBeTruthy();
     expect(document.querySelector('.hero-caption').textContent).toContain(
       translations.am['I CAPTURE MOMENTS · I TELL STORIES'],
@@ -650,11 +797,11 @@ describe('SHILO Production homepage', () => {
         name: 'ለSHILO Production መልዕክት ይላኩ',
       }),
     ).toBeTruthy();
-    expect(screen.getByLabelText('ስምዎ')).toBeTruthy();
+    expect(screen.getByLabelText('ሙሉ ስም')).toBeTruthy();
     expect(screen.getByLabelText('የኢሜይል አድራሻ')).toBeTruthy();
     expect(screen.getByLabelText('ስልክ ቁጥር')).toBeTruthy();
     expect(screen.getByLabelText('ምን ዓይነት ፕሮጀክት አስበዋል?')).toBeTruthy();
-    expect(screen.getByLabelText('ተጨማሪ ዝርዝሮች')).toBeTruthy();
+    expect(screen.getByLabelText('መልዕክት')).toBeTruthy();
     expect(screen.getByLabelText('ርዕስ')).toBeTruthy();
     expect(
       screen.getByRole('heading', {

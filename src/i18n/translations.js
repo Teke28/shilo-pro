@@ -24,7 +24,18 @@ export const translations = {
     'Email:': 'ኢሜይል፦',
     'Phone:': 'ስልክ፦',
     'Location:': 'ቦታ፦',
+    Email: 'ኢሜይል',
+    'Phone / WhatsApp': 'ስልክ / WhatsApp',
+    'GET IN TOUCH': 'እንገናኝ',
+    'Let’s Create Something Together.': 'አብረን አንድ ነገር እንፍጠር።',
+    'Tell me about your photography, filmmaking, or creative project. I’d be glad to discuss your ideas.':
+      'ስለ ፎቶግራፊ፣ ፊልም ወይም ሌላ የፈጠራ ፕሮጀክትዎ ይንገሩኝ። ሐሳብዎን በደስታ እወያያለሁ።',
+    'For project inquiries, email or call me directly.':
+      'ስለ ፕሮጀክት ጥያቄዎ በኢሜይል ወይም በስልክ በቀጥታ ያግኙኝ።',
     'Your Location': 'የሚገኙበት ቦታ',
+    Optional: 'አማራጭ',
+    'Full Name': 'ሙሉ ስም',
+    Message: 'መልዕክት',
     'Enter your city and country': 'ከተማዎን እና አገርዎን ያስገቡ',
     'Please enter a valid city and country.': 'እባክዎ ትክክለኛ ከተማና አገር ያስገቡ።',
     'Service:': 'አገልግሎት፦',
@@ -33,13 +44,19 @@ export const translations = {
     'Photography · Videography · Cinematography · TikTok Content · Events · Editing':
       'ፎቶግራፊ · የቪዲዮ ቀረጻ · የሲኒማ ቀረጻ · TikTok ይዘት · ዝግጅቶች · ማስተካከያ',
     'Please enter your name.': 'እባክዎ ስምዎን ያስገቡ።',
+    'Please enter a shorter, single-line name.':
+      'እባክዎ አጭር እና በአንድ መስመር የተጻፈ ስም ያስገቡ።',
     'Please enter your email address.': 'እባክዎ የኢሜይል አድራሻዎን ያስገቡ።',
     'Please enter a valid email address.': 'እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ።',
+    'Please enter a shorter phone number.': 'እባክዎ አጭር የስልክ ቁጥር ያስገቡ።',
     'Please choose a service.': 'እባክዎ አንድ አገልግሎት ይምረጡ።',
     Subject: 'ርዕስ',
     'A short title for your enquiry': 'ለጥያቄዎ አጭር ርዕስ',
     'Please enter a subject.': 'እባክዎ ርዕስ ያስገቡ።',
+    'Please enter a shorter, single-line subject.':
+      'እባክዎ አጭርና በአንድ መስመር የተጻፈ ርዕስ ያስገቡ።',
     'Please add a few details.': 'እባክዎ ጥቂት ዝርዝሮች ያክሉ።',
+    'Please enter a shorter message.': 'እባክዎ አጭር መልዕክት ያስገቡ።',
     'Pause motion': 'እንቅስቃሴውን ለአፍታ ያቁሙ',
     'Resume motion': 'እንቅስቃሴውን ይቀጥሉ',
     'Portrait of the SHILO Production creator': 'የSHILO Production ፈጣሪ የቁም ፎቶ',
@@ -83,8 +100,16 @@ export const translations = {
     'Open Facebook link': 'የFacebook አገናኙን ይክፈቱ',
     'Opening email app…': 'የኢሜይል መተግበሪያውን በመክፈት ላይ…',
     'Open email draft': 'የኢሜይል ረቂቅ ይክፈቱ',
+    'Send Message': 'መልዕክት ይላኩ',
+    'Open Facebook profile': 'የFacebook መገለጫን ይክፈቱ',
+    'Open Instagram profile': 'የInstagram መገለጫን ይክፈቱ',
+    'Open TikTok profile': 'የTikTok መገለጫን ይክፈቱ',
+    'Open Telegram profile': 'የTelegram መገለጫን ይክፈቱ',
+    'Open WhatsApp profile': 'የWhatsApp መገለጫን ይክፈቱ',
     'Your email app should open with an email draft addressed to':
       'የኢሜይል መተግበሪያዎ ለዚህ አድራሻ የተዘጋጀ ረቂቅ መክፈት አለበት፦',
+    'Your email app could not be opened. Email me directly at':
+      'የኢሜይል መተግበሪያዎን መክፈት አልተቻለም። በቀጥታ በዚህ አድራሻ ኢሜይል ይላኩልኝ፦',
     'If it does not open, email me directly at':
       'ካልተከፈተ፣ በቀጥታ በዚህ አድራሻ ኢሜይል ይላኩልኝ፦',
     'This form opens your email app; it does not send or store your information.':
@@ -302,6 +327,8 @@ export const translations = {
     'A few more details': 'ተጨማሪ ዝርዝሮች',
     'The date, the feeling, the big idea…': 'ቀኑ፣ የሚፈልጉት ስሜት፣ ዋናው ሐሳብ…',
     'Email draft opened': 'የኢሜይል ረቂቁ ተከፍቷል',
+    'Your email application will open with your message prepared. Review it and press Send to deliver your email.':
+      'የኢሜይል መተግበሪያዎ መልዕክትዎን የያዘ ረቂቅ ይከፍታል። እባክዎ ይገምግሙትና ኢሜይሉን ለመላክ Send ን ይጫኑ።',
     'Your email app should open with your message addressed to':
       'የኢሜይል መተግበሪያዎ መልዕክትዎን ወደዚህ አድራሻ ከተዘጋጀ ጋር መክፈት አለበት፦',
     'If it didn’t, write directly to that address.':
